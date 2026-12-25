@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malta Land — городской RP-сервер Minecraft</title>
+<meta name="theme-color" content="#110e10">
+<meta name="description" content="Путеводитель по Malta Land. Загляни во дворец и порт, познакомься с профессиями города и узнай, как подключиться к серверу Minecraft.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://maltaland.online/">
+<link rel="icon" type="image/png" href="MaltaLand.png">
+<link rel="preload" href="city5.webp" as="image">
+<link rel="preload" href="CormorantGaramond_700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.a2f9616a81.css">
+<script src="app.f87f38969b.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4c0-1.6 1.6-2.2 2.8-1.5l13 8c1.2.7 1.2 2.3 0 3l-13 8C6.5 22.2 5 21.6 5 20Z"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5V4.5a2 2 0 0 0-2-2h-9a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2H5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="forth" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
+<symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.5 2.8 1.8 10.4c-1.9.8-1.9 1.7-.2 2.2l5 1.5 11.6-7.3c.6-.4 1-.2.5.3L9.2 16l-.4 5 3.2-3.1 5.2 3.8c1 .6 1.9.3 2.2-1.1L23 4.1c.2-1.3-.5-1.7-1.5-1.3Z"/></symbol>
+<symbol id="dc" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M5 4.6A17 17 0 0 1 9 3l.7 1.5a17 17 0 0 1 4.6 0L15 3a17 17 0 0 1 4.8 1.9c3 4.3 4.2 8.6 4 13a18 18 0 0 1-6.2 3l-1.3-2.1a10 10 0 0 0 2.2-1.2l-.6-.5c-3.8 1.8-8 1.8-11.8 0l-.6.5a10 10 0 0 0 2.2 1.2L6.4 21a18 18 0 0 1-6.2-3.1c-.2-4.5 1.1-9 4.1-13Zm3.1 5.7c-2.8 0-2.8 5 0 5s2.8-5 0-5Zm7.8 0c-2.8 0-2.8 5 0 5s2.8-5 0-5Z"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 1l6 3 6-3-5 10 10-5-3 6 3 6-10-5 5 10-6-3-6 3 5-10-10 5 3-6-3-6 10 5Z"/></symbol>
+</svg>
+<header>
+<div class="bar">
+<a class="brand" href="#home"><img src="MaltaLand.png" alt="">Malta Land</a>
+<nav id="links" aria-label="Основная навигация">
+<a href="#home" aria-current="location">Главная</a>
+<a href="#about">О сервере</a>
+<a href="#stands">Стенды</a>
+<a href="#artillery">Артиллерия</a>
+<button data-gallery>Галерея</button>
+<a href="#faq">Вопросы</a>
+</nav>
+<div class="side">
+<a href="https://t.me/Maltaimperium_bot" aria-label="Бот в Telegram" title="Telegram" target="_blank" rel="noopener"><svg><use href="#tg"/></svg></a>
+<a href="https://discord.gg/E2Y2Xzu32" aria-label="Discord" title="Discord" target="_blank" rel="noopener"><svg><use href="#dc"/></svg></a>
+<button class="guide" data-start><svg><use href="#book"/></svg>Как играть</button>
+<button id="toggle" aria-expanded="false" aria-controls="links" aria-label="Меню"><svg><use href="#menu"/></svg></button>
+</div>
+</div>
+</header>
+<main>
+<section id="home" aria-label="Malta Land">
+<div id="sky"><img class="active" src="city5.webp" alt="Дворец и фонтаны Malta Land" fetchpriority="high"></div>
+<div class="intro">
+<div class="eyebrow"><i></i>Minecraft <svg><use href="#cross"/></svg> City RP<i></i></div>
+<h1>Malta Land</h1>
+<p>Выбери профессию, найди дом и стань частью империи.</p>
+<div class="actions">
+<button class="red" data-start><svg><use href="#play"/></svg>Начать играть</button>
+<button class="glass" data-copy="maltaland.ru" aria-label="Скопировать адрес maltaland.ru">maltaland.ru<svg><use href="#copy"/></svg></button>
+</div>
+</div>
+<noscript><p style="text-align:center;padding:1rem">В Minecraft Java добавь сервер <b>maltaland.ru</b>. Разреши загрузку ресурсов при входе.</p><style>.deck,[data-gallery],[data-start],.commands,button[data-copy],#toggle{display:none!important}</style></noscript>
+<div class="deck">
+<button class="place" data-gallery><svg><use href="#pin"/></svg><span id="place" aria-live="polite"></span></button>
+<div class="strip">
+<button data-step="-1" aria-label="Предыдущий вид"><svg><use href="#back"/></svg></button>
+<div id="thumbs"></div>
+<button data-step="1" aria-label="Следующий вид"><svg><use href="#forth"/></svg></button>
+</div>
+<button class="full" data-gallery aria-label="На весь экран"><svg><use href="#expand"/></svg><span>На весь экран</span></button>
+</div>
+</section>
+<section class="content" id="about">
+<div class="eyebrow"><i></i>О сервере<i></i></div>
+<h2>Жизнь в империи</h2>
+<div class="story">
+<button id="view" aria-label="Открыть фотографию в галерее"><img alt="" src="city1.webp" loading="lazy"><svg><use href="#expand"/></svg></button>
+<div class="chapters">
+<details name="stories" open data-photo="1"><summary>Профессии и транспорт</summary><p>Попробуй себя в роли таксиста. Забери пассажира у небоскрёбов и довези его до порта. Так за первые поездки ты и заработаешь лиры, и запомнишь улицы.</p>
+<p>Открой <b>/jobs</b>, чтобы выбрать профессию. Перед сменой загляни в <b>/mdaily jobs</b> и возьми поручение. Для задания «Две профессии» заработай прогресс в каждой из двух активных профессий.</p>
+<div class="commands" data-commands="/jobs|/mdaily jobs"></div></details>
+<details name="stories" data-photo="0"><summary>Работа на АЭС</summary>
+<p>От работы станции зависит городское освещение. На смене ты следишь за мощностью реактора, давлением и охлаждением. Если параметры меняются, на пульте видно, какой узел требует внимания.</p>
+<p>Узнай название станции через <b>/nuclear list</b> и попроси у администрации допуск. Чтобы потренироваться, введи <b>/nuclear training ID startup</b>, заменив ID названием станции. В личном тренажёре можно ошибаться без последствий для города и без расхода ресурсов.</p>
+<div class="commands" data-commands="/nuclear list|/nuclear book"></div></details>
+<details name="stories" data-photo="4"><summary>Городские события</summary>
+<p>Если в городе погас свет, открой <b>/mevents</b> и найди координаты подстанций. Вместе с другими игроками включи счётчики 01 и 02, затем 03. Для этого присядь у нужной станции или нажми на её значок в радиусе трёх блоков.</p>
+<p>Во время расследования дела о человеке без имени ищи три записки. Чтобы подобрать листок, присядь рядом с ним. Журнал сохранит собранные улики.</p>
+<div class="commands" data-commands="/mevents"></div></details>
+<details name="stories" data-photo="6"><summary>Титулы и значки</summary>
+<p>Помоги вернуть свет в город, чтобы получить титул «Свет во тьме», или раскрой дело о человеке без имени, чтобы стать «Очевидцем».</p>
+<p>В меню <b>/titles</b> нажми на открытый титул левой кнопкой мыши для чата, правой для списка игроков или с зажатым Shift для обоих сразу.</p>
+<div class="commands" data-commands="/titles"></div></details>
+<details name="stories" data-photo="2"><summary>Артиллерия городской обороны</summary>
+<p>Возьми под управление шагающую башню с двумя орудиями. На дежурстве тебе предстоит найти на карте мишень за городом и поразить её до конца отсчёта.</p>
+<a class="inline" href="#artillery">Как заступить на дежурство</a></details>
+<details name="stories" data-photo="3"><summary>Свой дом в городе</summary><p>Осмотрись в центре, выбери квартиру и узнай условия аренды. Внутри можно обустроить комнаты под себя, а исторический фасад останется частью общего ансамбля.</p></details>
+<details name="stories" data-photo="6"><summary>Стенды из «ДжоДжо»</summary><p>Призови стенд — воплощение твоей жизненной энергии из мира JoJo’s Bizarre Adventure. Одни стенды останавливают время, другие лечат союзников. В тренировочном зале можно опробовать их приёмы.</p><a class="inline" href="#stands">Как получить свой первый стенд</a></details>
+</div>
+</div>
+</section>
+<section id="stands" class="content" aria-labelledby="stands-title">
+<div class="eyebrow"><i></i>Мир JoJo<i></i></div>
+<h2 id="stands-title">Стенды из «ДжоДжо»</h2>
+<p class="stand-lead">Представь, что твоя сила воли обрела форму и встала рядом с тобой. В манге Хирохико Араки «Невероятные приключения ДжоДжо» (JoJo’s Bizarre Adventure) и её аниме-адаптации такое воплощение жизненной энергии называют <strong>стендом</strong>.</p>
+<p class="stand-lead">У каждого стенда свой облик и особый дар. На Malta Land ты сам управляешь его приёмами. В одной и той же схватке один игрок может остановить время, другой — вылечить раненого союзника.</p>
+<div class="examples">
+<article>
+<small>Ближний бой</small>
+<h3 lang="en">Star Platinum</h3>
+<p>Стенд Дзётаро Кудзё наносит молниеносные и точные удары. Позже Дзётаро учится останавливать время.</p>
+<p><strong>На сервере</strong> ты можешь ненадолго заморозить игроков и мобов вокруг себя. Пока они неподвижны, подойди для удара или выйди из окружения.</p>
+</article>
+<article>
+<small>Помощь союзникам</small>
+<h3 lang="en">Crazy Diamond</h3>
+<p>Дзёсукэ Хигасиката возвращает сломанным вещам прежний вид и лечит чужие раны. Собственные раны он исцелить не может.</p>
+<p><strong>На сервере</strong> возьми предмет «Фокус» и нажми <kbd>Shift + F</kbd>. В жёлтом режиме тяжёлый удар лечит союзника и чинит предмет в его руке.</p>
+</article>
+<article>
+<small>Скорость и дуэли</small>
+<h3 lang="en">Silver Chariot</h3>
+<p>Стенд Жан-Пьера Польнареффа похож на рыцаря с рапирой. Чтобы двигаться ещё быстрее, он сбрасывает доспехи.</p>
+<p><strong>На сервере</strong> сброс брони ускоряет движение и сокращает перезарядку приёмов. Используй его, когда соперник пытается разорвать дистанцию.</p>
+</article>
+</div>
+<div class="stand-guide">
+<h3>Как пробудить свой стенд</h3>
+<p>В истории ДжоДжо таинственная Стрела способна пробудить скрытый дар. На Malta Land она даёт <strong>один случайный стенд из восьми</strong>. Если хочешь сначала сравнить способности, начни с тренировки.</p>
+<div>
+<details open>
+<summary>Попробовать стенды без Стрелы</summary>
+<p>Введи в игровом чате <code>/jojo training</code> и выбери портрет стенда в личном зале. Испытай приёмы на манекене. Для выхода введи <code>/jojo training leave</code>. Пробный стенд останется в зале, а твой прежний стенд сохранится.</p>
+<div class="commands" data-commands="/jojo training|/jojo training leave"></div>
+</details>
+<details>
+<summary>Найти метеорит и сделать Стрелу</summary>
+<ol>
+<li>Введи <code>/jojo arrow</code>, чтобы узнать место и время падения метеорита. Подойди к его ядру и щёлкни по нему правой кнопкой мыши, чтобы забрать железо.</li>
+<li>В средней колонке верстака положи сверху вниз <strong>метеоритное железо, палку и перо</strong>. Оставь остальные ячейки пустыми. Готовая Стрела также изредка встречается в сундуках построек и вагонетках с сундуками в шахтах.</li>
+<li>Возьми Стрелу в основную руку, наведи прицел на воздух и нажми правую кнопку мыши. Появится имя твоего стенда.</li>
+</ol>
+<p><strong>Будь внимателен.</strong> Если используешь Стрелу повторно, новый стенд заменит текущий.</p>
+<div class="commands" data-commands="/jojo arrow"></div>
+</details>
+<details>
+<summary>Призвать стенд и освоить приёмы</summary>
+<p>По умолчанию клавиша <kbd>F</kbd> призывает и отзывает стенд. Команда <code>/jojo focus</code> выдаёт предмет управления «Фокус». С ним нажимай цифры от <kbd>1</kbd> до <kbd>9</kbd>, чтобы применять назначенные приёмы. Раскладку можно изменить в <code>/jojo keys</code>.</p>
+<p>Следи за запасом энергии и временем перезарядки в левом верхнем углу экрана. В мире стендов побеждай мобов способностями, чтобы повышать уровень и открывать новые приёмы. Прогресс виден в <code>/jojo progress</code>.</p>
+<div class="commands" data-commands="/jojo focus|/jojo keys|/jojo progress"></div>
+</details>
+<details>
+<summary>Получить другие стенды</summary>
+<p>Некоторые стенды связаны с сюжетными испытаниями. Чтобы получить Silver Chariot, пройди испытание Польнареффа во Французском дворе. Путь к Crazy Diamond начинается со спасения пациентов в Госпитале Морио.</p>
+<p>Открой <code>/jojo story list</code>, чтобы проверить доступность историй. За прохождение можно получить личный DISC — диск со стендом. Другие способы получения и пути развития собраны в <code>/jojo discs</code>.</p>
+<div class="commands" data-commands="/jojo story list|/jojo discs"></div>
+</details>
+</div>
+</div>
+</section>
+<section id="artillery" class="content" aria-labelledby="artillery-title">
+<div class="eyebrow"><i></i>Городская оборона<i></i></div>
+<h2 id="artillery-title">Шагающая артиллерия</h2>
+<p class="stand-lead">Башня идёт на четырёх опорах, перешагивает неровности и может перепрыгнуть овраг. В режиме пилотирования ты видишь город с крыши установки и управляешь каждым орудием отдельно.</p>
+<div class="art-layout">
+<div class="stand-guide">
+<h3>Первое дежурство</h3>
+<details open>
+<summary>Занять пульт и получить задание</summary>
+<p>Включи Malta Pack и дождись загрузки. Подойди к неподвижному пульту и нажми <kbd>ПКМ</kbd>. Сам пульт останется на месте, даже когда башня уйдёт далеко.</p>
+<p>Введи <code>/artillery duty</code>, добавь пробел и нажми <kbd>Tab</kbd>. Выбери имя своей башни и отправь команду. Когда появится задание, ты получишь координаты мишени и время на её уничтожение.</p>
+<div class="commands" data-commands="/malta pack on|/artillery duty"></div>
+</details>
+<details>
+<summary>Прочитать карту и поразить мишень</summary>
+<p>Нажми на карту внизу пульта. Север всегда сверху. Красная <strong>Ц</strong> обозначает цель задания, <strong>К</strong> — отметку разведчика. Буквы <strong>Л</strong> и <strong>П</strong> показывают, куда попадут снаряды левого и правого орудий. Знак <strong>~</strong> означает, что рельеф на пути ещё не проверен.</p>
+<p>Выбери цель задания на экране расчёта. Заряди орудие и дождись, пока башня повернётся. Проверь прогноз перед выстрелом. Кнопка «Залп» на пульте выпускает оба снаряда одновременно.</p>
+<p>Промахнулся? Нажми «Осмотреть попадание задания», чтобы увидеть кратер сверху и сбоку. Вернись к управлению клавишей <kbd>Shift</kbd> или <kbd>F</kbd>.</p>
+</details>
+<details>
+<summary>Получить лиры и закончить смену</summary>
+<p>Разрушь блок-мишень снарядом назначенной тебе башни. Если успеешь до конца отсчёта, получишь полную награду, если опоздаешь — половину. Удар рукой или выстрел с другой башни не засчитывается.</p>
+<p>Команда <code>/artillery reward</code> переводит заработанные лиры на баланс. Команда <code>/artillery duty off</code> завершает смену. Ты сохранишь заработок, но текущее незавершённое задание отменится без оплаты.</p>
+<div class="commands" data-commands="/artillery reward|/artillery duty off"></div>
+</details>
+<details>
+<summary>Проверить боезапас и состояние башни</summary>
+<p>На экране у каждого ствола своя шкала. Жёлтая метка ОФ означает осколочно-фугасный снаряд, белая ББ — бронебойный. Если видишь прочерк, ствол пуст. При перегреве дождись охлаждения.</p>
+<p>Если к башне привязана бочка, подача идёт только из неё. Проверь запас выбранного типа снарядов и включи автозаряжание. После выстрела автомат зарядит ствол и вернёт прежний угол. Момент следующего выстрела выбираешь ты.</p>
+<p>Для ремонта приземлись, остановись, отключи автозаряжание и разгрузи оба ствола. Когда закончится откат, проверь стоимость на кнопке «Ремонт установки и модулей».</p>
+<div class="commands" data-commands="/artillery book|/artillery help"></div>
+</details>
+</div>
+<aside aria-labelledby="pilot-title">
+<h3 id="pilot-title">Управление башней</h3>
+<p>На пульте выбери «Пилотирование».</p>
+<dl>
+<div><dt>Ходьба</dt><dd>W A S D</dd></div>
+<div><dt>Поворот башни</dt><dd>Мышь</dd></div>
+<div><dt>Подъём и спуск стволов</dt><dd>Колёсико</dd></div>
+<div><dt>Левое и правое орудия</dt><dd>ЛКМ / ПКМ</dd></div>
+<div><dt>Прыжок или полёт</dt><dd>Пробел</dd></div>
+<div><dt>Круговые огнемёты</dt><dd>Q</dd></div>
+<div><dt>Открыть пульт</dt><dd>F</dd></div>
+<div><dt>Вернуться к пульту</dt><dd>Shift</dd></div>
+</dl>
+<p>Кнопка с ракетой переключает прыжок и полёт. Для полёта нужно реактивное топливо, для огнемётов — огнесмесь.</p>
+<p><strong>Береги напарников.</strong> Перед прыжком проверь место посадки. Ударная волна может ранить игроков рядом с башней.</p>
+</aside>
+</div>
+</section>
+<section id="faq" class="content">
+<div class="eyebrow"><i></i>Помощь игрокам<i></i></div>
+<h2>Частые вопросы</h2>
+<div class="questions">
+<details><summary>Как зайти на Malta Land?</summary><p>Запусти Minecraft Java Edition, открой сетевую игру и добавь сервер с адресом <b>maltaland.ru</b>.</p><button class="inline" data-start>Показать инструкцию</button></details>
+<details><summary>Что делать, если домен не работает?</summary><p>Попробуй прямое подключение по адресу прокси вместе с портом. Если подключение по IP тоже не удалось, отправь текст ошибки в <a href="https://discord.gg/E2Y2Xzu32" target="_blank" rel="noopener">Discord</a>.</p><button class="inline" data-copy="195.58.152.17:25732">195.58.152.17:25732 <svg><use href="#copy"/></svg></button></details>
+<details><summary>Зачем нужен ресурспак?</summary><p>Он добавляет модели транспорта, предметов и элементы интерфейса Malta Land. При входе разреши загрузку серверного набора ресурсов и дождись её завершения.</p></details>
+<details><summary>Где узнать новости и уточнить версию игры?</summary><p>Открой <a href="https://t.me/Maltaimperium_bot" target="_blank" rel="noopener">информационного бота в Telegram</a> или спроси игроков и администрацию в <a href="https://discord.gg/E2Y2Xzu32" target="_blank" rel="noopener">Discord</a>.</p></details>
+</div>
+</section>
+</main>
+<footer><div><a class="brand" href="#home"><img src="MaltaLand.png" alt="">Malta Land</a>
+<span>maltaland.online</span>
+<a href="https://t.me/Maltaimperium_bot" target="_blank" rel="noopener"><svg><use href="#tg"/></svg>Telegram</a>
+<a href="https://discord.gg/E2Y2Xzu32" target="_blank" rel="noopener"><svg><use href="#dc"/></svg>Discord</a>
+</div><small>Независимый проект. Не связан с Mojang Studios или Microsoft.</small></footer>
+<dialog id="start" aria-labelledby="how">
+<button class="close" aria-label="Закрыть" data-close><svg><use href="#x"/></svg></button>
+<div class="eyebrow"><i></i>Malta Land<i></i></div>
+<h2 id="how">Как начать играть</h2>
+<ol>
+<li>Запусти <b>Minecraft Java Edition</b>. В главном меню выбери «Сетевая игра».</li>
+<li>Нажми «Добавить сервер». Введи название <b>Malta Land</b> и вставь адрес.
+<button class="glass" data-copy="maltaland.ru">maltaland.ru<svg><use href="#copy"/></svg></button></li>
+<li>Нажми «Готово», выбери сервер и подключись. Подтверди загрузку ресурспака.</li>
+</ol>
+<div class="backup">Если домен недоступен, используй IP с портом<button class="inline" data-copy="195.58.152.17:25732">195.58.152.17:25732 <svg><use href="#copy"/></svg></button></div>
+<div class="notice" role="status"></div>
+</dialog>
+<dialog id="gallery" aria-label="Виды Malta Land">
+<button class="close" aria-label="Закрыть галерею" data-close><svg><use href="#x"/></svg></button>
+<img id="photo" alt="">
+<div class="viewer">
+<button data-step="-1" aria-label="Предыдущий снимок"><svg><use href="#back"/></svg></button>
+<div aria-live="polite"><span id="caption"></span><small id="count"></small></div>
+<button data-step="1" aria-label="Следующий снимок"><svg><use href="#forth"/></svg></button>
+</div>
+</dialog>
+<div class="notice" role="status"></div>
+</body></html>
