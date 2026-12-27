@@ -41,8 +41,9 @@
 <link rel="preload" href="city5.webp" as="image">
 <link rel="preload" href="CormorantGaramond_700Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="style.a2f9616a81.css">
-<script src="app.f87f38969b.js" defer></script>
+<script src="app.2712.js" defer></script>
 <link rel="stylesheet" href="/manual.2612.css">
+<link rel="stylesheet" href="/gallery.2712.css">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -107,7 +108,7 @@
 <button class="place" data-gallery><svg><use href="#pin"/></svg><span id="place" aria-live="polite"></span></button>
 <div class="strip">
 <button data-step="-1" aria-label="Предыдущий вид"><svg><use href="#back"/></svg></button>
-<div id="thumbs"></div>
+<div id="thumbs" class="film" role="group" aria-label="Виды города"></div>
 <button data-step="1" aria-label="Следующий вид"><svg><use href="#forth"/></svg></button>
 </div>
 <button class="full" data-gallery aria-label="На весь экран"><svg><use href="#expand"/></svg><span>На весь экран</span></button>
@@ -123,7 +124,7 @@
 <details name="stories" open data-photo="1"><summary>Профессии и транспорт</summary><p>Начни с того, что любишь делать в Minecraft. Шахтёр получает прогресс за руду, пчеловод собирает мёд, а оператор котельной следит за отоплением домов. Сравни задания и награды по уровням в <a href="/jobs.html">каталоге профессий</a>.</p>
 <p>Открой <b>/jobs</b>, чтобы выбрать профессию. Перед сменой загляни в <b>/mdaily jobs</b> и возьми поручение. Для задания «Две профессии» заработай прогресс в каждой из двух активных профессий.</p><p>Карту и адреса ищи в <a href="/guide.html#phone">смартфоне</a>. Для поездок по городу готовится <a href="/guide.html#taxi">воздушное такси</a> с водителем.</p>
 <div class="commands" data-commands="/jobs|/mdaily jobs"></div></details>
-<details name="stories" data-photo="0"><summary>Работа на АЭС</summary>
+<details name="stories" data-photo="15"><summary>Работа на АЭС</summary>
 <p>От работы станции зависит городское освещение. На смене ты следишь за мощностью реактора, давлением и охлаждением. Если параметры меняются, на пульте видно, какой узел требует внимания.</p>
 <p>Узнай название станции через <b>/nuclear list</b> и попроси у администрации допуск. Чтобы потренироваться, введи <b>/nuclear training ID startup</b>, заменив ID названием станции. В личном тренажёре можно ошибаться без последствий для города и без расхода ресурсов.</p>
 <div class="commands" data-commands="/nuclear list|/nuclear book"></div><a class="inline" href="/guide.html#plant">Профессии и обучение на АЭС</a></details>
@@ -135,11 +136,11 @@
 <p>Помоги вернуть свет в город, чтобы получить титул «Свет во тьме», или раскрой дело о человеке без имени, чтобы стать «Очевидцем».</p>
 <p>В меню <b>/titles</b> нажми на открытый титул левой кнопкой мыши для чата, правой для списка игроков или с зажатым Shift для обоих сразу.</p>
 <div class="commands" data-commands="/titles"></div><a class="inline" href="/guide.html#profile">Оформление чата и списка игроков</a></details>
-<details name="stories" data-photo="2"><summary>Артиллерия городской обороны</summary>
+<details name="stories" data-photo="9"><summary>Артиллерия городской обороны</summary>
 <p>Возьми под управление шагающую башню с двумя орудиями. На дежурстве тебе предстоит найти на карте мишень за городом и поразить её до конца отсчёта.</p>
 <a class="inline" href="#artillery">Как заступить на дежурство</a></details>
-<details name="stories" data-photo="3"><summary>Свой дом в городе</summary><p>Осмотрись в центре, выбери квартиру и узнай условия аренды. Перед оплатой проверь срок аренды и границы квартиры. Сохрани адрес в телефоне, чтобы найти дорогу назад.</p><a href="/guide.html#housing" class="inline">Дом, аренда и земли</a></details>
-<details name="stories" data-photo="6"><summary>Стенды из «ДжоДжо»</summary><p>Призови стенд — воплощение твоей жизненной энергии из мира JoJo’s Bizarre Adventure. Одни стенды останавливают время, другие лечат союзников. В тренировочном зале можно опробовать их приёмы.</p><a class="inline" href="#stands">Как получить свой первый стенд</a></details>
+<details name="stories" data-photo="16"><summary>Свой дом в городе</summary><p>Осмотрись в центре, выбери квартиру и узнай условия аренды. Перед оплатой проверь срок аренды и границы квартиры. Сохрани адрес в телефоне, чтобы найти дорогу назад.</p><a href="/guide.html#housing" class="inline">Дом, аренда и земли</a></details>
+<details name="stories" data-photo="10"><summary>Стенды из «ДжоДжо»</summary><p>Призови стенд — воплощение твоей жизненной энергии из мира JoJo’s Bizarre Adventure. Одни стенды останавливают время, другие лечат союзников. В тренировочном зале можно опробовать их приёмы.</p><a class="inline" href="#stands">Как получить свой первый стенд</a></details>
 </div>
 </div>
 </section>
@@ -287,12 +288,14 @@
 </dialog>
 <dialog id="gallery" aria-label="Виды Malta Land">
 <button class="close" aria-label="Закрыть галерею" data-close><svg><use href="#x"/></svg></button>
+<button id="light" type="button" aria-label="Коррекция освещения" aria-pressed="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2m11.6 11.6L20 20M4 20l2.2-2.2M17.8 6.2L20 4"/></svg><span>Исходный свет</span></button>
 <img id="photo" alt="">
 <div class="viewer">
 <button data-step="-1" aria-label="Предыдущий снимок"><svg><use href="#back"/></svg></button>
 <div aria-live="polite"><span id="caption"></span><small id="count"></small></div>
 <button data-step="1" aria-label="Следующий снимок"><svg><use href="#forth"/></svg></button>
 </div>
+<div id="film" class="film" role="group" aria-label="Все снимки"></div>
 </dialog>
 <div class="notice" role="status"></div>
 </body></html>
