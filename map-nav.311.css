@@ -1,0 +1,16 @@
+@media (min-width:941px) {
+ header .bar{grid-template-columns:auto 1fr auto;gap:1.55vw;padding-inline:min(3vw,72px)}
+ header nav#links{gap:clamp(12px,1.55vw,42px);font-size:clamp(.875rem,1.04vw,1rem)}
+}
+@media (min-width:941px) and (max-width:1280px){
+ header .bar{padding-inline:1.75vw}
+ header .side>a{display:none}
+ header nav#links{gap:1.15vw}
+}
+@media (min-width:941px) and (max-width:1080px){
+ header .brand{font-size:1.15rem;gap:6px}
+ header .brand img{width:37px}
+ header .side .guide svg{display:none}
+ header nav#links{gap:1vw}
+ header .side .guide{font-size:.875rem;padding-inline:8px}
+}
