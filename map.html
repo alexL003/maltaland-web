@@ -5,15 +5,17 @@
 <meta name="theme-color" content="#150f12">
 <meta name="description" content="Живая карта города Malta Land в Minecraft. Найди себя и друзей по нику, посмотри улицы и координаты спавна.">
 <link rel="canonical" href="https://maltaland.online/map.html"><link rel="icon" href="/malta-192.png">
+<link rel="preconnect" href="https://malta-city-map.flutteringdugong512.chatgpt.site" crossorigin>
 <link rel="preload" href="/Manrope_400Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/map.311.css">
-<script src="/map.311.js" data-api="https://malta-city-map.flutteringdugong512.chatgpt.site" defer></script></head>
+<link rel="stylesheet" href="/map.312.css?v=ad04d096de">
+<script src="/map.312.js?v=123050488d" data-api="https://malta-city-map.flutteringdugong512.chatgpt.site" defer></script></head>
 <body>
 <header>
  <a href="/" class="brand"><img alt="" src="/malta-192.png" width="46" height="46">Malta Land</a>
  <span class="sep"></span><h1>Карта города</h1>
  <a class="guide" href="/guide.html">Справочник</a>
  <div id="state" role="status">Подключение</div>
+ <button type="button" id="retry" title="Повторить подключение" aria-label="Повторить подключение" hidden>↻</button>
 </header>
 <main>
  <div id="area">
@@ -34,7 +36,7 @@
    <label for="nickname">Найти себя или друга</label>
    <div><input id="nickname" placeholder="Ник в Minecraft" autocomplete="off" spellcheck="false" maxlength="24"><button aria-label="Найти на карте" title="Найти на карте"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="M15 15L21 21"/></svg></button></div>
   </form>
-  <button class="place" id="spawn"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#f6d69d" d="M14 3L19 0L15 12L28 9L25 14L28 19L15 16L19 28L14 25L9 28L12 16L0 19L3 14L0 9L12 12L9 0Z"/></svg><span>Спавн города<small>X 1093　Z −687</small></span></button>
+  <button class="place" id="spawn" aria-label="Вернуться к спавну города"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#f6d69d" d="M14 3L19 0L15 12L28 9L25 14L28 19L15 16L19 28L14 25L9 28L12 16L0 19L3 14L0 9L12 12L9 0Z"/></svg><span>Спавн города<small>X 1093　Z −687</small></span></button>
   <div id="here"><h2>Игроки на карте</h2><b id="count">—</b></div>
   <div id="list"></div>
   <p class="hint">Выбери ник, чтобы следовать за игроком. Перетащи карту для свободного обзора.</p>
