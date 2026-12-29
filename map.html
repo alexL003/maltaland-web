@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Карта города — Malta Land</title>
+<meta name="theme-color" content="#150f12">
+<meta name="description" content="Живая карта города Malta Land в Minecraft. Найди себя и друзей по нику, посмотри улицы и координаты спавна.">
+<link rel="canonical" href="https://maltaland.online/map.html"><link rel="icon" href="/malta-192.png">
+<link rel="preload" href="/Manrope_400Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/map.311.css">
+<script src="/map.311.js" data-api="https://malta-city-map.flutteringdugong512.chatgpt.site" defer></script></head>
+<body>
+<header>
+ <a href="/" class="brand"><img alt="" src="/malta-192.png" width="46" height="46">Malta Land</a>
+ <span class="sep"></span><h1>Карта города</h1>
+ <a class="guide" href="/guide.html">Справочник</a>
+ <div id="state" role="status">Подключение</div>
+</header>
+<main>
+ <div id="area">
+  <canvas id="city" tabindex="0" aria-label="Карта города. Стрелки перемещают карту, плюс и минус меняют масштаб. Клавиша Home возвращает к спавну."></canvas>
+  <div class="tools">
+   <div id="rose" title="Север"><span>С</span><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="20" stroke="#e6c48e" stroke-width="1" fill="none"/><path d="M23 3L30 26L23 22Z" fill="#c6263c"/><path d="M23 3L16 26L23 22Z" fill="#f66b70"/><path d="M23 42L30 26L23 22Z" fill="#bba37d"/><path d="M23 42L16 26L23 22Z" fill="#ffefda"/></svg></div>
+   <div class="pair"><button id="plus" aria-label="Приблизить">+</button><button id="minus" aria-label="Отдалить">−</button></div>
+   <button id="home" title="К спавну" aria-label="К спавну"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 11 12 3 21 11M5 10V21H10V15H14V21H19V10"/></svg></button>
+  </div>
+  <div id="message" role="status">Загружаем карту города…</div>
+  <div class="foot">
+   <span id="coords">X 1093　Z −687</span><span id="scale"></span><a href="https://github.com/webbukkit/dynmap" rel="noopener" target="_blank">Dynmap</a>
+  </div>
+  <button id="following" hidden></button>
+ </div>
+ <aside>
+  <form id="search" role="search">
+   <label for="nickname">Найти себя или друга</label>
+   <div><input id="nickname" placeholder="Ник в Minecraft" autocomplete="off" spellcheck="false" maxlength="24"><button aria-label="Найти на карте" title="Найти на карте"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="M15 15L21 21"/></svg></button></div>
+  </form>
+  <button class="place" id="spawn"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#f6d69d" d="M14 3L19 0L15 12L28 9L25 14L28 19L15 16L19 28L14 25L9 28L12 16L0 19L3 14L0 9L12 12L9 0Z"/></svg><span>Спавн города<small>X 1093　Z −687</small></span></button>
+  <div id="here"><h2>Игроки на карте</h2><b id="count">—</b></div>
+  <div id="list"></div>
+  <p class="hint">Выбери ник, чтобы следовать за игроком. Перетащи карту для свободного обзора.</p>
+ </aside>
+</main><noscript>Включи JavaScript для просмотра карты и движения игроков.</noscript>
+</body></html>
