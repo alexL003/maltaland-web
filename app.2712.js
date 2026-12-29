@@ -5,7 +5,7 @@ const scenes=[
  {"id":18,"title":"Площадь Солнца","alt":"Вечернее солнце отражается в круглом фонтане между двумя рядами колоннад","slug":"sun","focus":"51%","light":"brightness(.97) contrast(1.065) saturate(1.05)"},
  {"id":7,"title":"Башня «Меридиан»","alt":"Ступенчатый небоскрёб возвышается над деловым кварталом на закате","slug":"meridian","focus":"38%","light":"brightness(.98) contrast(1.09) saturate(1.07)"},
  {"id":13,"title":"Адмиралтейская пристань","alt":"Парусник у деревянной пристани в лучах заходящего солнца","slug":"admiralty","focus":"68%","light":"brightness(1.02) contrast(1.065) saturate(1.09)"},
- {"id":16,"title":"Сады Валлетты","alt":"Виллы с цветущими садами между двумя бульварами у портовой набережной","slug":"valletta","focus":"45%","light":"brightness(.985) contrast(1.09) saturate(1.075)"},
+ {"id":16,"title":"Жилой сектор","alt":"Жилые дома и ряды деревьев вдоль улиц у портовой набережной","slug":"residential","focus":"45%","light":"brightness(.985) contrast(1.09) saturate(1.075)"},
  {"id":12,"title":"Аллея знамён","alt":"Два ряда красных знамён вдоль проспекта у Зала народов","slug":"banners","focus":"41%","light":"brightness(1.02) contrast(1.075) saturate(1.075)"},
  {"id":10,"title":"Площадь Звезды","alt":"Золотая стрела над аркой JoJo и освещённая площадь посреди ночного леса","slug":"star","focus":"47%","light":"brightness(1.17) contrast(.98) saturate(1.025)"},
  {"id":9,"title":"Полигон «Бастион»","alt":"Артиллерийская установка на огневой позиции перед рядами мишеней","slug":"bastion","focus":"73%","light":"contrast(.94) brightness(1.025) saturate(1.055)"},
@@ -119,7 +119,8 @@ function openGallery(index=current){
 function restoreScene(){
  const match=location.hash.match(/^#gallery(?:\/([\w-]+))?$/);
  if(!match){if(gallery.open)gallery.close();return}
- const index=scenes.findIndex(s=>s.slug===match[1]);
+ const slug=match[1]==='valletta'?'residential':match[1];
+ const index=scenes.findIndex(s=>s.slug===slug);
  openGallery(index<0?1:index);
 }
 gallery.addEventListener('close',()=>{
