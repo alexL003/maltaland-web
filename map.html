@@ -3,12 +3,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Карта города — Malta Land</title>
 <meta name="theme-color" content="#150f12">
-<meta name="description" content="Живая карта города Malta Land в Minecraft. Найди себя и друзей по нику, посмотри улицы и координаты спавна.">
+<meta name="description" content="Живая карта города Malta Land в Minecraft. Найди себя и друзей по нику, исследуй 25 мест столицы, от Зала народов до леса Мизеб.">
 <link rel="canonical" href="https://maltaland.online/map.html"><link rel="icon" href="/malta-192.png">
 <link rel="preconnect" href="https://malta-city-map.flutteringdugong512.chatgpt.site" crossorigin>
 <link rel="preload" href="/Manrope_400Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/map.312.css?v=ad04d096de">
-<script src="/map.314.js?v=f495633bdf" data-alternate="https://map.maltaland.online:28015" data-api="https://malta-city-map.flutteringdugong512.chatgpt.site" defer></script></head>
+<link rel="stylesheet" href="/map.315.css?v=46bc4bcaa2">
+<script src="/map.315.js?v=2a8ad43dda" data-alternate="https://map.maltaland.online:28015" data-api="https://malta-city-map.flutteringdugong512.chatgpt.site" defer></script></head>
 <body>
 <header>
  <a href="/" class="brand"><img alt="" src="/malta-192.png" width="46" height="46">Malta Land</a>
@@ -19,7 +19,7 @@
 </header>
 <main>
  <div id="area">
-  <canvas id="city" tabindex="0" aria-label="Карта города. Стрелки перемещают карту, плюс и минус меняют масштаб. Клавиша Home возвращает к спавну."></canvas>
+  <canvas id="city" tabindex="0" aria-label="Карта города. Выбери место на карте или в списке. Стрелки перемещают карту, плюс и минус меняют масштаб. Клавиша Home возвращает к спавну."></canvas>
   <div class="tools">
    <div id="rose" title="Север"><span>С</span><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="20" stroke="#e6c48e" stroke-width="1" fill="none"/><path d="M23 3L30 26L23 22Z" fill="#c6263c"/><path d="M23 3L16 26L23 22Z" fill="#f66b70"/><path d="M23 42L30 26L23 22Z" fill="#bba37d"/><path d="M23 42L16 26L23 22Z" fill="#ffefda"/></svg></div>
    <div class="pair"><button id="plus" aria-label="Приблизить">+</button><button id="minus" aria-label="Отдалить">−</button></div>
@@ -30,8 +30,29 @@
    <span id="coords">X 1093　Z −687</span><span id="scale"></span><a href="https://github.com/webbukkit/dynmap" rel="noopener" target="_blank">Dynmap</a>
   </div>
   <button id="following" hidden></button>
+  <section id="placeCard" aria-live="polite" aria-labelledby="placeTitle" hidden>
+   <button type="button" id="closePlace" aria-label="Закрыть описание">×</button>
+   <h2 id="placeTitle"></h2><p id="placeInfo"></p><span id="placePos"></span>
+  </section>
  </div>
  <aside>
+  <div class="tabs" role="group" aria-label="Поиск на карте">
+   <button type="button" id="placesTab" aria-pressed="true" aria-controls="locations">Места <b>25</b></button>
+   <button type="button" id="peopleTab" aria-pressed="false" aria-controls="players">Игроки <b id="liveTotal">—</b></button>
+  </div>
+  <section id="locations" aria-label="Места города">
+   <form id="placeSearch" role="search" aria-label="Поиск мест">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15L21 21"/></svg>
+    <input id="placeQuery" type="search" aria-label="Название места или номер" placeholder="Место или номер" maxlength="64" autocomplete="off" spellcheck="false">
+   </form>
+   <div class="placeOptions">
+    <label title="Подписи мест на карте"><input id="labels" type="checkbox" checked><span>Подписи</span></label>
+    <button type="button" id="whole" title="Показать весь город"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg>Весь город</button>
+   </div>
+   <div id="placesList"></div>
+   <p id="noPlace" role="status" hidden>Такого места нет. Введи часть названия или номер от 1 до 25.</p>
+  </section>
+  <section id="players" aria-label="Игроки" hidden>
   <form id="search" role="search">
    <label for="nickname">Найти себя или друга</label>
    <div><input id="nickname" placeholder="Ник в Minecraft" autocomplete="off" spellcheck="false" maxlength="24"><button aria-label="Найти на карте" title="Найти на карте"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="M15 15L21 21"/></svg></button></div>
@@ -40,6 +61,7 @@
   <div id="here"><h2>Игроки на карте</h2><b id="count">—</b></div>
   <div id="list"></div>
   <p class="hint">Выбери ник, чтобы следовать за игроком. Перетащи карту для свободного обзора.</p>
+  </section>
  </aside>
 </main><noscript>Включи JavaScript для просмотра карты и движения игроков.</noscript>
 </body></html>
