@@ -45,6 +45,17 @@
 <link rel="stylesheet" href="/manual.2612.css">
 <link rel="stylesheet" href="/gallery.2712.css">
 <link rel="stylesheet" href="/map-nav.311.css?v=b984c7faab">
+<style>
+#stands .atlasgate{display:flex;width:min(760px,100%);margin:29px auto 0;border:1px solid #d5aa738a;border-radius:8px;align-items:center;justify-content:center;gap:22px;padding:12px 20px;background:radial-gradient(ellipse at 30% 50%,#6b303cb0,transparent 58%),#25171b;color:#ffdfad;text-align:left}
+#stands .atlasgate:hover{border-color:#f6cb90;background-color:#3a1c24}
+#stands .atlasgate strong{display:block;font:700 clamp(24px,2.4vw,36px)/1.07 var(--serif)}
+#stands .atlasgate small{display:block;font-size:14px;letter-spacing:0;text-transform:none;color:#ebd5c6;margin-top:6px}
+#stands .atlasglyph{display:inline-block;width:90px;aspect-ratio:1;flex-shrink:0;background:url("/jojo-icons.3012.png") 0 0/900% 800% no-repeat;image-rendering:pixelated}
+#stands .atlasgate b{font-size:26px;font-weight:400}
+#stands .examples a{color:var(--gold);font-size:14px;font-weight:bold;margin:13px 0 0;letter-spacing:.3px}
+#stands .examples a:hover{color:white}
+@media(max-width:600px){#stands .atlasgate{padding:14px 10px 14px 0;gap:7px}#stands .atlasglyph{width:76px}#stands .atlasgate small{font-size:12px}#stands .atlasgate b{font-size:18px}}
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -141,7 +152,7 @@
 <p>Возьми под управление шагающую башню с двумя орудиями. На дежурстве тебе предстоит найти на карте мишень за городом и поразить её до конца отсчёта.</p>
 <a class="inline" href="#artillery">Как заступить на дежурство</a></details>
 <details name="stories" data-photo="16"><summary>Свой дом в городе</summary><p>Осмотрись в центре, выбери квартиру и узнай условия аренды. Перед оплатой проверь срок аренды и границы квартиры. Сохрани адрес в телефоне, чтобы найти дорогу назад.</p><a href="/guide.html#housing" class="inline">Дом, аренда и земли</a></details>
-<details name="stories" data-photo="10"><summary>Стенды из «ДжоДжо»</summary><p>Призови стенд — воплощение твоей жизненной энергии из мира JoJo’s Bizarre Adventure. Одни стенды останавливают время, другие лечат союзников. В тренировочном зале можно опробовать их приёмы.</p><a class="inline" href="#stands">Как получить свой первый стенд</a></details>
+<details name="stories" data-photo="10"><summary>Стенды из «ДжоДжо»</summary><p>Призови стенд — воплощение твоей жизненной энергии из мира JoJo’s Bizarre Adventure. Одни стенды останавливают время, другие лечат союзников. В тренировочном зале можно опробовать их приёмы.</p><a class="inline" href="/jojo.html">Атлас стендов и предметов в 3D</a></details>
 </div>
 </div>
 </section>
@@ -150,24 +161,28 @@
 <h2 id="stands-title">Стенды из «ДжоДжо»</h2>
 <p class="stand-lead">Представь, что твоя сила воли обрела форму и встала рядом с тобой. В манге Хирохико Араки «Невероятные приключения ДжоДжо» (JoJo’s Bizarre Adventure) и её аниме-адаптации такое воплощение жизненной энергии называют <strong>стендом</strong>.</p>
 <p class="stand-lead">У каждого стенда свой облик и особый дар. На Malta Land ты сам управляешь его приёмами. В одной и той же схватке один игрок может остановить время, другой — вылечить раненого союзника.</p>
+<a class="atlasgate" href="/jojo.html"><i class="atlasglyph" aria-hidden="true"></i><span><strong>Атлас JoJo в 3D</strong><small>Вращай модели стендов и предметов. Узнай, где их найти.</small></span><b aria-hidden="true">→</b></a>
 <div class="examples">
 <article>
 <small>Ближний бой</small>
 <h3 lang="en">Star Platinum</h3>
 <p>Стенд Дзётаро Кудзё наносит молниеносные и точные удары. Позже Дзётаро учится останавливать время.</p>
 <p><strong>На сервере</strong> ты можешь ненадолго заморозить игроков и мобов вокруг себя. Пока они неподвижны, подойди для удара или выйди из окружения.</p>
+<a href="/jojo.html#star_platinum" aria-label="Star Platinum в 3D">Осмотреть в 3D →</a>
 </article>
 <article>
 <small>Помощь союзникам</small>
 <h3 lang="en">Crazy Diamond</h3>
 <p>Дзёсукэ Хигасиката возвращает сломанным вещам прежний вид и лечит чужие раны. Собственные раны он исцелить не может.</p>
 <p><strong>На сервере</strong> возьми предмет «Фокус» и нажми <kbd>Shift + F</kbd>. В жёлтом режиме тяжёлый удар лечит союзника и чинит предмет в его руке.</p>
+<a href="/jojo.html#crazy_diamond" aria-label="Crazy Diamond в 3D">Осмотреть в 3D →</a>
 </article>
 <article>
 <small>Скорость и дуэли</small>
 <h3 lang="en">Silver Chariot</h3>
 <p>Стенд Жан-Пьера Польнареффа похож на рыцаря с рапирой. Чтобы двигаться ещё быстрее, он сбрасывает доспехи.</p>
 <p><strong>На сервере</strong> сброс брони ускоряет движение и сокращает перезарядку приёмов. Используй его, когда соперник пытается разорвать дистанцию.</p>
+<a href="/jojo.html#silver_chariot" aria-label="Silver Chariot в 3D">Осмотреть в 3D →</a>
 </article>
 </div>
 <div class="stand-guide">
@@ -182,12 +197,12 @@
 <details>
 <summary>Найти метеорит и сделать Стрелу</summary>
 <ol>
-<li>Введи <code>/jojo arrow</code>, чтобы узнать место и время падения метеорита. Подойди к его ядру и щёлкни по нему правой кнопкой мыши, чтобы забрать железо.</li>
+<li>В обычном мире MaltaSurv введи <code>/jojo arrow</code>, чтобы узнать место и время падения метеорита. Подойди к его ядру и щёлкни по нему правой кнопкой мыши, чтобы забрать железо.</li>
 <li>В средней колонке верстака положи сверху вниз <strong>метеоритное железо, палку и перо</strong>. Оставь остальные ячейки пустыми. Готовая Стрела также изредка встречается в сундуках построек и вагонетках с сундуками в шахтах.</li>
 <li>Возьми Стрелу в основную руку, наведи прицел на воздух и нажми правую кнопку мыши. Появится имя твоего стенда.</li>
 </ol>
 <p><strong>Будь внимателен.</strong> Если используешь Стрелу повторно, новый стенд заменит текущий.</p>
-<div class="commands" data-commands="/jojo arrow"></div>
+<div class="commands" data-commands="/jojo arrow"></div><a class="inline" href="/jojo.html#stand_arrow">Посмотреть Стрелу и рецепт в 3D →</a>
 </details>
 <details>
 <summary>Призвать стенд и освоить приёмы</summary>

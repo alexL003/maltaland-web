@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Атлас JoJo в 3D — стенды, предметы и DISC | Malta Land</title>
+<meta name="description" content="Рассмотри игровые модели Malta Land со всех сторон. Как получить свой стенд в Minecraft, собрать Стрелу, пройти 14 историй и найти реликвии Steel Ball Run.">
+<link rel="canonical" href="https://maltaland.online/jojo.html">
+<link rel="icon" href="/malta-192.png"><meta name="theme-color" content="#110e10">
+<meta property="og:image" content="https://maltaland.online/malta-palace.jpg">
+<meta property="og:title" content="Атлас JoJo в 3D · Malta Land">
+<link rel="preload" as="font" href="/CormorantGaramond_700Bold.woff" crossorigin>
+<link rel="stylesheet" href="/jojo.3012.css">
+<script defer src="/jojo-data.3012.js"></script><script defer src="/jojo.3012.js"></script>
+</head><body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="defs" fill="none" stroke="currentColor">
+<symbol id="prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 00-1-1H4a1 1 0 00-1 1v11a1 1 0 001 1h1"/></symbol>
+<symbol id="chain" viewBox="0 0 24 24"><path d="M9 15l6-6m-4-3 2-2a5 5 0 017 7l-2 2m-5 5-2 2a5 5 0 01-7-7l2-2"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 118 11 8.6 8.6 0 01-7-4M3 4v6h6"/></symbol>
+<symbol id="spin" viewBox="0 0 24 24"><path d="M6 8c-2 .8-4 2.3-4 4 0 3 4.5 5.5 10 5.5s10-2.5 10-5.5-4-5.5-10-5.5m3-3-3 3 3 3"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+</svg>
+<header><div class="wrap"><a class="brand" href="/"><img src="/malta-192.png" alt="">Malta Land</a><span class="division">Атлас JoJo</span>
+<nav><a href="/#stands">О стендах</a><a href="/commands.html#jojo">Команды</a><a href="/map.html">Карта</a>
+<button id="help"><svg><use href="#book"/></svg>С чего начать</button></nav>
+</div></header>
+<main class="wrap" id="atlas">
+<div class="mobile"><button id="open"><svg><use href="#grid"/></svg>Каталог</button><button data-short="0">Стенды</button><button data-short="1">Предметы</button><button data-short="2">DISC</button></div>
+<div class="backdrop" id="shade" hidden></div>
+<aside aria-label="Каталог" id="browser">
+<div class="filters">
+<div class="library"><h2>Каталог</h2><button id="dismiss" aria-label="Закрыть каталог"><svg><use href="#close"/></svg></button><span>103 карточки</span></div>
+<label class="search"><svg><use href="#search"/></svg><input id="find" type="search" placeholder="Поиск по всему атласу" aria-label="Поиск по всему атласу" autocomplete="off"></label>
+<div id="tabs"><button data-type="0">Стенды</button><button data-type="1">Предметы</button><button data-type="2">DISC</button></div>
+<div class="pick"><select id="filter" aria-label="Способ получения"></select><span id="count"></span></div>
+</div>
+<div id="results" aria-label="Результаты поиска"></div>
+</aside>
+<section id="viewer" class="viewer" aria-label="Осмотр модели">
+<div class="heading"><div class="folio" id="folio">Стенд</div><h1 id="name">Star Platinum</h1><p id="subtitle">Ближний бой</p></div>
+<div class="stage" id="stage">
+<div aria-hidden="true" class="orbit"><b></b><i>✦</i><i>✦</i><i>✦</i><i>✦</i></div><div class="ground"></div>
+<canvas tabindex="0" role="img" id="scene" aria-describedby="hint" aria-label="Трёхмерная модель. Стрелки поворачивают, плюс и минус меняют масштаб."></canvas>
+<button class="nav goL" id="left" aria-label="Предыдущая карточка"><svg><use href="#prev"/></svg></button>
+<button class="nav goR" id="right" aria-label="Следующая карточка"><svg><use href="#next"/></svg></button>
+<div id="loading" role="status">Загружаем модель…</div>
+</div>
+<div class="bottom">
+<div class="variation" id="variations"></div>
+<div class="tools">
+<button id="rotate" aria-pressed="false" title="Автовращение" aria-label="Автовращение"><svg><use href="#spin"/></svg></button>
+<button id="out" title="Отдалить" aria-label="Отдалить"><svg><use href="#minus"/></svg></button>
+<button id="restore" title="Исходный ракурс" aria-label="Исходный ракурс"><svg><use href="#reset"/></svg></button>
+<button id="in" title="Приблизить" aria-label="Приблизить"><svg><use href="#plus"/></svg></button>
+<button id="full" title="На весь экран" aria-label="На весь экран"><svg><use href="#expand"/></svg></button>
+</div>
+<p id="hint">Потяни, чтобы повернуть · Колесо или щипок для масштаба</p>
+</div></section>
+<article id="details" aria-label="Сведения о выбранной модели">
+<div class="quick"><span id="badge">Стрела</span><button id="share" aria-label="Скопировать ссылку" title="Скопировать ссылку"><svg><use href="#chain"/></svg>Ссылка</button></div>
+<div id="card"><p>Выбери стенд или предмет и рассмотри его со всех сторон.</p></div>
+</article>
+<noscript>Для интерактивной 3D-модели включи JavaScript. <a href="/#stands">Читать гайд по стендам</a></noscript>
+</main>
+<footer class="wrap"><a href="/#stands">← Мир JoJo</a><a href="/guide.html#jojo">Справочник</a><a href="/commands.html#jojo">Команды</a>
+<details><summary>Об атласе и моделях</summary><p>Модели и текстуры из игрового набора Malta Land. В атласе показаны позы для осмотра. Эффекты боя, частицы и свечение в игре могут отличаться. Описания относятся к MaltaJoJo 14.1 и связанным механикам Steel Ball Run. Доступность события и текущие требования проверяй в игре.</p>
+<p>JCraft 0.18.2 © Arna, Ayutac, PlanetTeamSpeak · <a href="https://github.com/Arna577/jcraft-eoe/">JCraft</a> · Все права сохранены. <a href="https://modrinth.com/datapack/svm-jojo">SVM JoJo 1.92</a> © LordGacie · <a href="/jojo-credits.3012.txt">MIT</a>. Текстуры Minecraft © Mojang Studios. Сервер Malta Land — независимый проект.</p></details></footer>
+<dialog id="intro"><form method="dialog"><button aria-label="Закрыть"><svg><use href="#close"/></svg></button></form>
+<div class="folio">Malta Land</div><h2>Первый стенд</h2>
+<p>На сервере включи Malta Pack. В обычном мире MaltaSurv найди метеорит через <button data-copy="/jojo arrow">/jojo arrow</button> и собери <a href="#stand_arrow">Стрелу стенда</a>. Её можно найти и в естественной добыче.</p>
+<p>Нажми ПКМ по воздуху со Стрелой. После пробуждения нажимай F для призыва и отзыва. Клавиши приёмов смотри в <button data-copy="/jojo keys">/jojo keys</button>. Проверить стенды до выбора можно в <button data-copy="/jojo training">/jojo training</button>.</p>
+<p>Для смены стенда отзови его и используй DISC. <a href="#silver_chariot">Личный диск</a> можно получить за историю. Повторное применение Стрелы меняет стенд случайно.</p>
+<h3>Как осмотреть модель</h3><p>Вращай мышью или пальцем. Колесо и щипок меняют масштаб. Чтобы сдвинуть увеличенную модель, веди двумя пальцами или держи Shift. Стрелки клавиатуры поворачивают, 0 возвращает исходный ракурс.</p>
+<a href="/commands.html#jojo">Команды игрока →</a></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
