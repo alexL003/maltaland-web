@@ -80,7 +80,7 @@ main{display:flex;flex-direction:column}#area{flex:1}aside{max-height:36%;border
 /* Map gazetteer */
 aside{overflow:hidden}
 .tabs{display:flex;flex:none;border-bottom:1px solid var(--rim);background:#190f13}
-.tabs button{flex:1;display:flex;gap:8px;align-items:center;justify-content:center;padding:15px 4px;color:var(--muted);font-size:.96rem;font-weight:700;border-bottom:2px solid transparent}
+.tabs button,.tabs #peopleLink{flex:1;display:flex;gap:8px;align-items:center;justify-content:center;padding:15px 4px;color:var(--muted);font-size:.96rem;font-weight:700;border-bottom:2px solid transparent}
 .tabs button[aria-pressed=true]{color:var(--gold);background:#30191e;border-color:#e4b66e}
 .tabs b{font-size:.8rem;color:var(--gold);border-radius:5px;padding:2px 6px;background:#ffca7417;min-width:24px}
 #locations,#players{display:flex;min-height:0;flex:1;flex-direction:column}
@@ -96,8 +96,8 @@ aside{overflow:hidden}
 #placesList{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#826354 transparent}
 .location{display:flex;width:100%;text-align:left;align-items:center;padding:13px 15px;gap:13px;font-size:.94rem;font-weight:700;line-height:1.35;border-bottom:1px solid #e7c18617}
 .location span:first-child{display:grid;place-items:center;flex:none;font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--gold);width:32px;height:32px;border:1px solid var(--rim);border-radius:50%}
-.location[aria-pressed=true]{color:var(--gold);background:#49232c;box-shadow:inset 3px 0 #f0c07b}
-.location[aria-pressed=true] span:first-child{background:#861d34;border-color:#ffdc9c}
+.location[aria-current=true]{color:var(--gold);background:#49232c;box-shadow:inset 3px 0 #f0c07b}
+.location[aria-current=true] span:first-child{background:#861d34;border-color:#ffdc9c}
 .location small{font-size:.8rem;color:#c5b4aa;font-variant-numeric:tabular-nums}
 #noPlace{margin:18px;line-height:1.5;font-size:.94rem;color:var(--muted)}
 #placeCard{position:absolute;bottom:max(62px,calc(48px + env(safe-area-inset-bottom)));left:50%;transform:translateX(-50%);background:var(--glass);border-radius:10px;border:1px solid #e6bb76ac;box-shadow:0 4px 20px #0005;padding:13px 44px 13px 17px;width:min(438px,calc(100% - 24px));max-height:calc(50% - 84px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
@@ -127,7 +127,7 @@ aside{overflow:hidden}
  #whole svg{display:none}
 }
 @media(max-width:760px),(max-height:600px){
- .tabs button{padding:9px 2px;font-size:.9rem;gap:5px}
+ .tabs button,.tabs #peopleLink{padding:9px 2px;font-size:.9rem;gap:5px}
  #placeCard{padding:10px 38px 10px 12px;bottom:48px;max-height:calc(50% - 61px)}
  #placeTitle{font-size:.96rem}
  #placeInfo{font-size:.84rem;margin:4px 0}

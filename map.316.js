@@ -1,5 +1,6 @@
 'use strict';
 (() => {
+ const withPlayers=document.body.hasAttribute('data-live-map');
  const API=(document.currentScript.dataset.api||'').replace(/\/$/,'');
  // Each feed selects its own route. Only a validated response can win.
  const ALTERNATE=(document.currentScript.dataset.alternate||'').replace(/\/$/,'');
@@ -307,14 +308,16 @@
  const aliases={5:'лайнеры пассажирские суда',6:'итальянский ренессанс',7:'готика',11:'бизнес центр деловой район',14:'военный флот вмф подлодки',15:'атомная станция',17:'железная дорога ж д',19:'пвп арена',21:'мишени профессия артиллерист заработок',25:'мистика эль сильбон'};
  const searchKey=s=>s.toLowerCase().replace(/ё/g,'е').replace(/валлет/g,'валет').replace(/пвп/g,'pvp').replace(/[^а-яa-z0-9]+/g,' ').trim();
  const showPanel=showPlaces=>{
+  if(!withPlayers)return;
   $('locations').hidden=!showPlaces;$('players').hidden=showPlaces;
   $('placesTab').setAttribute('aria-pressed',String(showPlaces));
   $('peopleTab').setAttribute('aria-pressed',String(!showPlaces));
  };
  $('placesTab').onclick=()=>showPanel(true);
- $('peopleTab').onclick=()=>showPanel(false);
+ if(withPlayers)$('peopleTab').onclick=()=>showPanel(false);
+ else if($('peopleLink')&&prefer('live')===ALTERNATE)$('peopleLink').href='/map-live.html?route=survival';
  function markRow(){
-  for(const row of $('placesList').children)row.setAttribute('aria-pressed',String(row.value===String(focusedPlace?.id)))
+  for(const row of $('placesList').children)row.setAttribute('aria-current',String(row.dataset.place===String(focusedPlace?.id)))
  }
  function renderPlaces(){
   const q=searchKey($('placeQuery').value);
@@ -329,11 +332,11 @@
   if(q)items.sort((a,b)=>Number(searchKey(b.title).includes(q))-Number(searchKey(a.title).includes(q)));
   const list=$('placesList');list.textContent='';
   for(const p of items){
-   const b=document.createElement('button'),i=document.createElement('span'),txt=document.createElement('span'),sub=document.createElement('small');
-   b.type='button';b.value=String(p.id);b.className='location';
+   const b=document.createElement('a'),i=document.createElement('span'),txt=document.createElement('span'),sub=document.createElement('small');
+   b.href=(p.rental?'#rent=':'#place=')+p.id;b.dataset.place=String(p.id);b.className='location';
    if(p.rental)i.style.cssText='width:44px;border-radius:6px';
    i.textContent=String(p.id).padStart(2,'0');txt.textContent=p.title;sub.textContent=coords(p.x,p.z);
-   txt.append(sub);b.append(i,txt);b.onclick=()=>openPlace(p);list.append(b)
+   txt.append(sub);b.append(i,txt);b.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();openPlace(p)};list.append(b)
   }
   $('noPlace').hidden=!!items.length;markRow()
  }
@@ -367,8 +370,8 @@
   if(target)rentalLink.href='/rent.html#'+target;else rentalLink.removeAttribute('href');
   if(p.rental){$('placeQuery').value=p.id;renderPlaces()}
   $('placeCard').hidden=false;$('placeCard').scrollTop=0;markRow();
-  if(!$('placesList').querySelector('[aria-pressed=true]')){$('placeQuery').value='';renderPlaces()}
-  const row=$('placesList').querySelector('[aria-pressed=true]');
+  if(!$('placesList').querySelector('[aria-current=true]')){$('placeQuery').value='';renderPlaces()}
+  const row=$('placesList').querySelector('[aria-current=true]');
   row?.scrollIntoView?.({block:'nearest'});
   view.s=p.rental?clamp(Math.min(W,H)/142,1.6,4.2):clamp(Math.min(W,H)/640,.45,1.15);pan(p.x,p.z);
   fragment((p.rental?'#rent=':'#place=')+p.id);invalidate()
@@ -523,6 +526,7 @@
  function home(){closePlace();wanted='';select('');view={...place,s:1};invalidate()}
  function stop(){closePlace();if(follow)select('');wanted=''}
  function renderList(){
+  if(!withPlayers)return;
   let q=$('nickname').value.trim().toLowerCase(),visible=people.filter(p=>p.n.toLowerCase().includes(q));
   let id=JSON.stringify([q,online,errors>0||missed,errors>=2,follow,visible.map(p=>[p.n,p.x,p.z])]);if(lastList===id)return;lastList=id;
   let box=$('list'),old=box.scrollTop,focused=document.activeElement&&document.activeElement.getAttribute('data-nick');
@@ -543,9 +547,12 @@
   let matches=people.filter(p=>p.n.toLowerCase().includes(q)),p=matches.find(p=>p.n.toLowerCase()===q)||(matches.length===1&&matches[0]);
   if(p){wanted='';select(p.n);$('nickname').blur()}else if(nickOK(q)){stop();wanted=q}
  }
+ if(withPlayers){
  $('search').onsubmit=e=>{e.preventDefault();find()};
  $('nickname').oninput=()=>{wanted='';renderList()};$('following').onclick=stop;
- $('home').onclick=$('spawn').onclick=home;
+ $('spawn').onclick=home;
+ }
+ $('home').onclick=home;
  function zoom(f,x=W*.5,y=H*.5){if(overviewMode)closePlace();if(focusedPlace&&(x!==W*.5||y!==H*.5))closePlace();let [px,pz]=world(x,y);view.s=clamp(view.s*f,.03125,9);
   if(!follow)pan(px-(x-W/2)/view.s,pz-(y-H/2)/view.s);invalidate()}
  $('plus').onclick=()=>zoom(2);$('minus').onclick=()=>zoom(.5);
@@ -604,12 +611,12 @@
  }
  function status(backup,center){
   const fresh=center&&ready&&!atlasTries;
-  const text=online?(fresh&&!backup?'В эфире':fresh?'Часть карты из копии':backup?'Копия · игроки в сети':'Игроки в сети'):
+  const text=!withPlayers?(fresh&&!backup?'В эфире':backup?'Копия карты':atlasTries?'Нет связи':'Подключение'):online?(fresh&&!backup?'В эфире':fresh?'Часть карты из копии':backup?'Копия · игроки в сети':'Игроки в сети'):
    errors||missed?(backup?'Копия карты':'Нет связи'):'Подключение';
   const label=$('state');
   if(label.textContent!==text)label.textContent=text;
-  label.className=online?'live':'';
-  const info=(online?(source.live===ALTERNATE?'Позиции игроков поступают напрямую с Survival. ':'Позиции игроков обновляются через основной адрес. '):'Позиции игроков пока недоступны. ')+
+  label.className=(withPlayers?online:fresh)?'live':'';
+  const info=(!withPlayers?'':online?(source.live===ALTERNATE?'Позиции игроков поступают напрямую с Survival. ':'Позиции игроков обновляются через основной адрес. '):'Позиции игроков пока недоступны. ')+
    (backup?'Для части улиц используется копия карты.':fresh?'Улицы загружены из Dynmap.':'Улицы загружаются.');
   if(label.title!==info)label.title=info;
   $('retry').hidden=!(errors||atlasTries||missed||backup||failedPack.size);
@@ -638,7 +645,7 @@
   if(!document.hidden)liveTimer=setTimeout(refresh,wait)
  }
  async function refresh(){
-  if(livePending||document.hidden)return;
+  if(!withPlayers||livePending||document.hidden)return;
   livePending=true;clearTimeout(liveTimer);
   try{
    const a=await feed('live',12500);
@@ -703,7 +710,14 @@
   const requested=placeById.get(new URLSearchParams(location.hash.slice(1)).get('place'));
   if(requested){openPlace(requested);return}
   if(location.hash==='#all'){overview('all');return}
-  const start=new URLSearchParams(location.hash.slice(1)).get('player')||new URLSearchParams(location.search).get('player');
+  if(!withPlayers){overview('center');return}
+  let start='';
+  try{
+   const hint=JSON.parse(sessionStorage.getItem('ml:jump'));
+   sessionStorage.removeItem('ml:jump');
+   if(hint?.until>Date.now())start=hint.name
+  }catch{}
+  showPanel(false);
   if(nickOK(start)){
    closePlace();showPanel(false);$('nickname').value=start;wanted=start.toLowerCase();select('');
    if(people.some(p=>p.n.toLowerCase()===wanted))find()

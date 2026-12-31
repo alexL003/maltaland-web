@@ -3,13 +3,42 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#160f13"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://map.maltaland.online:28015; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; form-action 'none'; base-uri 'none'">
-<title>Имперский автосалон — Malta Land</title><meta name="description" content="Машины Malta Land в 3D. Вращай автомобили и гоночные болиды, сравнивай цены в лирах и выбирай транспорт для города."><link rel="canonical" href="https://maltaland.online/cars.html">
+<title>Автосалон Malta Land — машины в Minecraft, цены и 3D-модели</title><meta name="description" content="Сравни машины и гоночные болиды по скорости и цене в лирах. Рассмотри модели в 3D и узнай, как купить транспорт через /carshop на Survival."><link rel="canonical" href="https://maltaland.online/cars.html">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Malta Land">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://maltaland.online/cars.html">
+<meta property="og:title" content="Автосалон Malta Land — машины в Minecraft, цены и 3D-модели">
+<meta property="og:description" content="Сравни машины и гоночные болиды по скорости и цене в лирах. Рассмотри модели в 3D и узнай, как купить транспорт через /carshop на Survival.">
+<meta property="og:image" content="https://maltaland.online/malta-palace.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Зимний дворец и фонтаны на сервере Malta Land в Minecraft">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Зимний дворец и фонтаны на сервере Malta Land в Minecraft">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "url": "https://maltaland.online/cars.html",
+  "inLanguage": "ru",
+  "isPartOf": {
+    "@type": "WebSite",
+    "url": "https://maltaland.online/",
+    "name": "Malta Land"
+  },
+  "description": "Сравни машины и гоночные болиды по скорости и цене в лирах. Рассмотри модели в 3D и узнай, как купить транспорт через /carshop на Survival.",
+  "name": "Автосалон Malta Land — машины в Minecraft, цены и 3D-модели"
+}</script>
+<script defer src="/paths.3112.js?v=016ff463f8"></script>
+
 <link rel="icon" href="/malta-192.png"><link rel="preload" href="/CormorantGaramond_700Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/ml-civic.3112.css?v=3e0cd6f3df"><script src="/ml-view.3112.js?v=a23d999839" defer></script><script src="/ml-civic.3112.js?v=556f48318a" defer></script>
+<link rel="stylesheet" href="/ml-civic.3112.css?v=a45cae9ff5"><script src="/ml-view.3112.js?v=a23d999839" defer></script><script src="/ml-civic.3112.js?v=92e9fc7c30" defer></script>
 </head><body data-page="cars">
 <header><div class="shell mast"><a class="brand" href="/"><img src="/malta-192.png" width="48" height="48" alt=""> Malta Land</a><nav aria-label="Разделы сайта"><a href="/passport.html">Паспорт</a><a href="/ratings.html">Зал славы</a><a href="/cars.html" aria-current="page">Автосалон</a><a href="/rent.html">Жильё</a><a href="/map.html">Карта</a><a href="/guide.html">Справочник</a></nav></div></header>
-<main class="shell"><noscript>Для просмотра включи JavaScript в браузере.</noscript>
-<div class="line intro"><div><div class="kicker">Malta Motors</div><h1>Имперский автосалон</h1></div><span class="note" id="inventory" role="status">Загружаем каталог…</span></div>
+<main class="shell"><noscript><style>.showroom,#filters,#clear{display:none!important}</style>Включи JavaScript для просмотра 3D и текущих цен.</noscript>
+<div class="line intro"><div><div class="kicker">Malta Motors</div><h1>Имперский автосалон</h1></div><span class="note" id="inventory" role="status">52 модели</span></div>
 <div class="showroom">
  <div class="stage">
   <div class="stagebar"><span id="label">3D</span><button id="reset" title="Вернуть исходный ракурс">Сбросить вид</button></div>
@@ -29,8 +58,61 @@
 <select id="sort" aria-label="Сортировка"><option value="popular">По названию</option><option value="fast">Сначала быстрые</option><option value="low">Сначала дешевле</option><option value="high">Сначала дороже</option></select>
 <label><input id="selling" type="checkbox"> В продаже</label></div>
 <div class="line sub"><h2>Каталог <span id="amount"></span></h2><button id="clear" class="textlink">Сбросить фильтры</button></div>
-<div class="fleet" id="fleet"></div><p id="empty" class="note" hidden>Под эти условия машины не нашлись. Попробуй другой запрос.</p>
-<p class="note" id="pricing"></p>
+<div class="fleet" id="fleet">
+<div class="car-entry"><b>Багги · чёрный</b><small>Багги · 120 км/ч</small></div>
+<div class="car-entry"><b>Багги · жёлтый</b><small>Багги · 126 км/ч</small></div>
+<div class="car-entry"><b>Багги · пурпурный</b><small>Багги · 156 км/ч</small></div>
+<div class="car-entry"><b>Cadillac Escalade 2025</b><small>Внедорожники · 188 км/ч</small></div>
+<div class="car-entry"><b>Rolls-Royce Phantom VIII</b><small>Представительские · 250 км/ч</small></div>
+<div class="car-entry"><b>Mercedes-AMG GT</b><small>Спорткары · 315 км/ч</small></div>
+<div class="car-entry"><b>Range Rover Black</b><small>Внедорожники · 250 км/ч</small></div>
+<div class="car-entry"><b>Dodge Challenger</b><small>Спорткары · 320 км/ч</small></div>
+<div class="car-entry"><b>Range Rover Evoque</b><small>Внедорожники · 230 км/ч</small></div>
+<div class="car-entry"><b>BMW X7</b><small>Внедорожники · 250 км/ч</small></div>
+<div class="car-entry"><b>Audi Q7</b><small>Внедорожники · 250 км/ч</small></div>
+<div class="car-entry"><b>Haval H5</b><small>Внедорожники · 170 км/ч</small></div>
+<div class="car-entry"><b>Cadillac Escalade IV</b><small>Внедорожники · 172 км/ч</small></div>
+<div class="car-entry"><b>Lexus ES</b><small>Представительские · 210 км/ч</small></div>
+<div class="car-entry"><b>BMW i8</b><small>Спорткары · 250 км/ч</small></div>
+<div class="car-entry"><b>Lamborghini Urus</b><small>Внедорожники · 305 км/ч</small></div>
+<div class="car-entry"><b>Porsche Cayenne</b><small>Внедорожники · 248 км/ч</small></div>
+<div class="car-entry"><b>Mercedes-AMG G 63</b><small>Внедорожники · 220 км/ч</small></div>
+<div class="car-entry"><b>Mercedes-Maybach S-Class</b><small>Представительские · 250 км/ч</small></div>
+<div class="car-entry"><b>Lamborghini Aventador</b><small>Спорткары · 350 км/ч</small></div>
+<div class="car-entry"><b>Bentley Continental GT</b><small>Спорткары · 333 км/ч</small></div>
+<div class="car-entry"><b>Ferrari F8 Spider</b><small>Спорткары · 340 км/ч</small></div>
+<div class="car-entry"><b>Aston Martin DBS</b><small>Спорткары · 340 км/ч</small></div>
+<div class="car-entry"><b>Rolls-Royce Cullinan</b><small>Внедорожники · 250 км/ч</small></div>
+<div class="car-entry"><b>Porsche 911 Turbo S</b><small>Спорткары · 330 км/ч</small></div>
+<div class="car-entry"><b>Bentley Bentayga</b><small>Внедорожники · 290 км/ч</small></div>
+<div class="car-entry"><b>Rolls-Royce Spectre</b><small>Представительские · 250 км/ч</small></div>
+<div class="car-entry"><b>Koenigsegg Gemera</b><small>Спорткары · 400 км/ч</small></div>
+<div class="car-entry"><b>Aston Martin Valhalla</b><small>Спорткары · 350 км/ч</small></div>
+<div class="car-entry"><b>Daewoo Matiz</b><small>Городские · 144 км/ч</small></div>
+<div class="car-entry"><b>ВАЗ-2115 Samara</b><small>Городские · 160 км/ч</small></div>
+<div class="car-entry"><b>ВАЗ-2101 «Копейка»</b><small>Городские · 142 км/ч</small></div>
+<div class="car-entry"><b>Lada Granta Cross</b><small>Городские · 178 км/ч</small></div>
+<div class="car-entry"><b>Mazda 6</b><small>Городские · 207 км/ч</small></div>
+<div class="car-entry"><b>УАЗ «Буханка»</b><small>Внедорожники · 127 км/ч</small></div>
+<div class="car-entry"><b>BMW M5 E39</b><small>Представительские · 250 км/ч</small></div>
+<div class="car-entry"><b>Kia Rio II</b><small>Городские · 173 км/ч</small></div>
+<div class="car-entry"><b>Subaru XV</b><small>Внедорожники · 192 км/ч</small></div>
+<div class="car-entry"><b>Volkswagen Touareg I</b><small>Внедорожники · 201 км/ч</small></div>
+<div class="car-entry"><b>Hyundai Solaris II</b><small>Городские · 192 км/ч</small></div>
+<div class="car-entry"><b>Ford Focus III</b><small>Городские · 192 км/ч</small></div>
+<div class="car-entry"><b>Kia Sportage IV</b><small>Внедорожники · 180 км/ч</small></div>
+<div class="car-entry"><b>BMW M3 E46</b><small>Спорткары · 250 км/ч</small></div>
+<div class="car-entry"><b>УАЗ Patriot</b><small>Внедорожники · 150 км/ч</small></div>
+<div class="car-entry"><b>BMW M3 G80</b><small>Спорткары · 250 км/ч</small></div>
+<div class="car-entry"><b>Mercedes-Benz C-Class W206</b><small>Городские · 246 км/ч</small></div>
+<div class="car-entry"><b>Mitsubishi Outlander III</b><small>Внедорожники · 188 км/ч</small></div>
+<div class="car-entry"><b>Mercedes-Benz E-Class W213</b><small>Представительские · 240 км/ч</small></div>
+<div class="car-entry"><b>Chevrolet Camaro VI</b><small>Спорткары · 290 км/ч</small></div>
+<div class="car-entry"><b>Болид · жёлтый</b><small>Гоночные · 300 км/ч</small></div>
+<div class="car-entry"><b>Болид · красный</b><small>Гоночные · 335 км/ч</small></div>
+<div class="car-entry"><b>Болид · фиолетовый</b><small>Гоночные · 350 км/ч</small></div>
+</div><p id="empty" class="note" hidden>Под эти условия машины не нашлись. Попробуй другой запрос.</p>
+<p class="note" id="pricing"></p><p class="note">Открой <code>/carshop</code> на Survival, чтобы проверить цену и купить машину за лиры. Заработать их можно на <a class="textlink" href="/jobs.html">городских работах</a>.</p>
 </main>
 <footer class="shell"><a href="/">← На главную</a><span>Malta Land <i>✠</i> Minecraft City RP</span><a href="/commands.html">Команды</a></footer>
 </body></html>

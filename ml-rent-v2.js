@@ -160,10 +160,11 @@
  const release=()=>{drag=null;frame.classList.remove('grab');setTimeout(()=>suppress=false,0)};
  frame.addEventListener('pointerup',release);frame.addEventListener('pointercancel',release);
  frame.addEventListener('click',e=>{if(suppress){e.preventDefault();e.stopPropagation()}},true);
- const route=()=>{if(!['#how','#catalog','#rateInfo'].includes(location.hash)||!current)choose(byId.get(location.hash.slice(1).toUpperCase())||homes[0],false)};
+ const route=()=>{if(!['#how','#catalog','#rateInfo','#addresses'].includes(location.hash)||!current)choose(byId.get(location.hash.slice(1).toUpperCase())||homes[0],false)};
  let seen=0,inFlight=false,cacheKey='',expiry;
  function refreshState(data){
-  const key=JSON.stringify(data);
+  if($('retryHomes'))$('retryHomes').hidden=!!data;
+  const key=JSON.stringify([data,seen]);
   if(cacheKey===key)return;
   cacheKey=key;
   let free=0,used=0;
@@ -176,11 +177,13 @@
   }
   $('summary').textContent=data?'Свободно '+free+' · Занято '+used+(free+used<149?' · Нет данных '+(149-free-used):''):'Занятость временно недоступна';
   $('summary').dataset.live=String(!!data);
+  if(seen)$('summary').textContent+=' · '+(data?'Обновлено ':'Последние данные ')+new Date(seen).toLocaleTimeString('ru-RU',{timeZone:'Europe/Minsk',hour:'2-digit',minute:'2-digit'})+' по Минску';
   cost();filter(false)
  }
  async function live(){
   if(inFlight||document.hidden)return;
-  inFlight=true;const c=new AbortController(),timer=setTimeout(()=>c.abort(),6500);
+  inFlight=true;if($('retryHomes'))$('retryHomes').disabled=true;
+  const c=new AbortController(),timer=setTimeout(()=>c.abort(),11500);
   try{
    const r=await fetch('https://map.maltaland.online:28015/v1/homes',{signal:c.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
    if(!r.ok)throw Error();
@@ -192,8 +195,9 @@
    seen=Date.now();clearTimeout(expiry);expiry=setTimeout(()=>refreshState(null),36000);
    refreshState(body.homes);
   }catch{if(!seen||Date.now()-seen>32000)refreshState(null)}
-  finally{clearTimeout(timer);inFlight=false}
+  finally{clearTimeout(timer);inFlight=false;if($('retryHomes'))$('retryHomes').disabled=false}
  }
+ if($('retryHomes'))$('retryHomes').onclick=live;
  route();renderList();addEventListener('hashchange',route);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-seen>32000)refreshState(null);live()}});
  setInterval(live,15000);live();

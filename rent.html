@@ -3,21 +3,51 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#160f13"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://map.maltaland.online:28015; img-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; form-action 'none'; base-uri 'none'">
-<title>Агентство недвижимости — аренда домов в Malta Land</title>
-<meta name="description" content="Выбери дом на плане Валлетты или Привокзального квартала в Malta Land. Проверь занятость, сравни площадь домов и цены на аренду за 5–30 суток.">
-<link rel="canonical" href="https://maltaland.online/rent.html"><link rel="icon" href="/malta-192.png">
+<title>Аренда домов в Minecraft — Валлетта и Привокзальный | Malta Land</title>
+<meta name="description" content="Выбери дом в Валлетте или Привокзальном квартале. Сравни площадь и стоимость аренды на 5–30 суток, проверь занятость и найди дом на карте.">
+<link rel="canonical" href="https://maltaland.online/rent.html">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Malta Land">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://maltaland.online/rent.html">
+<meta property="og:title" content="Аренда домов в Minecraft — Валлетта и Привокзальный | Malta Land">
+<meta property="og:description" content="Выбери дом в Валлетте или Привокзальном квартале. Сравни площадь и стоимость аренды на 5–30 суток, проверь занятость и найди дом на карте.">
+<meta property="og:image" content="https://maltaland.online/malta-palace.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Зимний дворец и фонтаны на сервере Malta Land в Minecraft">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Зимний дворец и фонтаны на сервере Malta Land в Minecraft">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "url": "https://maltaland.online/rent.html",
+  "inLanguage": "ru",
+  "isPartOf": {
+    "@type": "WebSite",
+    "url": "https://maltaland.online/",
+    "name": "Malta Land"
+  },
+  "description": "Выбери дом в Валлетте или Привокзальном квартале. Сравни площадь и стоимость аренды на 5–30 суток, проверь занятость и найди дом на карте.",
+  "name": "Аренда домов в Minecraft — Валлетта и Привокзальный"
+}</script>
+<script defer src="/paths.3112.js?v=016ff463f8"></script>
+<link rel="icon" href="/malta-192.png">
 <link rel="preload" href="/CormorantGaramond_700Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/ml-civic.3112.css?v=3e0cd6f3df">
-<link rel="stylesheet" href="/ml-rent-v2.css?v=299a30735b">
+<link rel="stylesheet" href="/ml-civic.3112.css?v=a45cae9ff5">
+<link rel="stylesheet" href="/ml-rent-v2.css?v=4d752bc135">
 <script src="/ml-rent-addresses.js?v=09a69f5df9" defer></script>
-<script src="/ml-rent-v2.js?v=8f9d11b0ba" defer></script></head>
+<script src="/ml-rent-v2.js?v=997d0fa803" defer></script></head>
 <body data-page="rent">
 <header><div class="shell mast"><a class="brand" href="/"><img src="/malta-192.png" width="48" height="48" alt="">Malta Land</a><nav aria-label="Разделы сайта"><a href="/passport.html">Паспорт</a><a href="/ratings.html">Зал славы</a><a href="/cars.html">Автосалон</a><a href="/rent.html" aria-current="page">Жильё</a><a href="/map.html">Карта</a><a href="/guide.html">Справочник</a></nav></div></header>
 <main class="shell">
-<div class="line intro"><div><div class="kicker">Survival &nbsp; / &nbsp; Аренда жилья</div><h1>Агентство недвижимости</h1></div><a class="textlink" href="#how">Как снять дом ↓</a></div>
-<noscript>Для интерактивного плана включи JavaScript. В Валлетте 93 дома, в Привокзальном квартале ещё 56. Условия и занятость проверь в игре на табличке у дома.</noscript>
+<div class="line intro"><div><div class="kicker">Survival &nbsp; / &nbsp; Аренда жилья</div><h1>Аренда домов в Malta Land</h1></div><a class="textlink" href="#how">Как снять дом ↓</a></div>
+<p class="district-note">В Валлетте 93 дома, в Привокзальном квартале ещё 56. Выбери адрес на плане или в <a href="#addresses">списке домов</a>.</p>
+<noscript>Для интерактивного плана включи JavaScript. Актуальные условия и занятость проверь в игре на табличке у дома.</noscript>
 <section id="finder" aria-label="Подбор дома" hidden>
-<div class="line avail"><span id="summary" role="status">Запрашиваем занятость домов…</span><a href="#catalog">Каталог и фильтры ↓</a></div>
+<div class="line avail"><span id="summary" role="status">Запрашиваем занятость домов…</span><button type="button" class="textlink" id="retryHomes" hidden>Повторить запрос</button><a href="#catalog">Каталог и фильтры ↓</a></div>
 <div class="districts" role="group" aria-label="Районы">
 <button id="valletta" aria-pressed="true">Валлетта <b>93</b></button>
 <button id="station" aria-pressed="false">Привокзальный <b>56</b></button>
@@ -64,6 +94,169 @@
 <ol><li><b>Найди адрес</b>В каталоге выбери «Только свободные». Открой подходящий дом на карте города. Золотая отметка указывает на табличку аренды. Координаты можно скопировать в карточке.</li>
 <li><b>Проверь табличку</b>Зайди на Survival и подойди к дому. Нажми на табличку Lands и проверь, свободен ли дом. Сверь цену и срок перед оплатой в игре.</li>
 <li><b>Обустраивай интерьер</b>Меняй только разрешённую часть интерьера. Сохрани фасад и двор. Продлевай аренду по 5 суток, всего до 30 суток.</li></ol></section>
+<section id="addresses"><h2>Адреса и площадь домов</h2><p class="note">Нажми на адрес, чтобы увидеть дом на карте города. Указана площадь в квадратных блоках.</p>
+<details><summary>Валлетта · квартал A · 12</summary><ul>
+<li><a href="/map.html#rent=A-01">A-01</a>　1082 бл.²<small>X -1656 · Y 72 · Z 1061</small></li>
+<li><a href="/map.html#rent=A-03">A-03</a>　1012 бл.²<small>X -1619 · Y 71 · Z 1055</small></li>
+<li><a href="/map.html#rent=A-05">A-05</a>　1214 бл.²<small>X -1580 · Y 71 · Z 1055</small></li>
+<li><a href="/map.html#rent=A-07">A-07</a>　1091 бл.²<small>X -1516 · Y 71 · Z 1055</small></li>
+<li><a href="/map.html#rent=A-09">A-09</a>　1110 бл.²<small>X -1474 · Y 71 · Z 1055</small></li>
+<li><a href="/map.html#rent=A-11">A-11</a>　1023 бл.²<small>X -1431 · Y 71 · Z 1055</small></li>
+<li><a href="/map.html#rent=A-13">A-13</a>　1400 бл.²<small>X -1363 · Y 71 · Z 1055</small></li>
+<li><a href="/map.html#rent=A-15">A-15</a>　1182 бл.²<small>X -1319 · Y 71 · Z 1055</small></li>
+<li><a href="/map.html#rent=A-17">A-17</a>　1174 бл.²<small>X -1277 · Y 71 · Z 1055</small></li>
+<li><a href="/map.html#rent=A-19">A-19</a>　1537 бл.²<small>X -1103 · Y 71 · Z 1055</small></li>
+<li><a href="/map.html#rent=A-21">A-21</a>　1321 бл.²<small>X -1058 · Y 71 · Z 1055</small></li>
+<li><a href="/map.html#rent=A-23">A-23</a>　1025 бл.²<small>X -1013 · Y 71 · Z 1055</small></li>
+</ul></details>
+<details><summary>Валлетта · квартал B · 22</summary><ul>
+<li><a href="/map.html#rent=B-02">B-02</a>　1012 бл.²<small>X -1659 · Y 71 · Z 1145</small></li>
+<li><a href="/map.html#rent=B-04">B-04</a>　1212 бл.²<small>X -1621 · Y 71 · Z 1145</small></li>
+<li><a href="/map.html#rent=B-06">B-06</a>　1030 бл.²<small>X -1583 · Y 71 · Z 1145</small></li>
+<li><a href="/map.html#rent=B-08">B-08</a>　1216 бл.²<small>X -1521 · Y 71 · Z 1145</small></li>
+<li><a href="/map.html#rent=B-10">B-10</a>　1246 бл.²<small>X -1478 · Y 71 · Z 1145</small></li>
+<li><a href="/map.html#rent=B-12">B-12</a>　1245 бл.²<small>X -1434 · Y 71 · Z 1145</small></li>
+<li><a href="/map.html#rent=B-14">B-14</a>　1539 бл.²<small>X -1358 · Y 71 · Z 1145</small></li>
+<li><a href="/map.html#rent=B-16">B-16</a>　1325 бл.²<small>X -1293 · Y 71 · Z 1145</small></li>
+<li><a href="/map.html#rent=B-18">B-18</a>　1270 бл.²<small>X -1107 · Y 71 · Z 1145</small></li>
+<li><a href="/map.html#rent=B-20">B-20</a>　1023 бл.²<small>X -1063 · Y 71 · Z 1145</small></li>
+<li><a href="/map.html#rent=B-22">B-22</a>　1340 бл.²<small>X -1018 · Y 71 · Z 1145</small></li>
+<li><a href="/map.html#rent=B-01">B-01</a>　1120 бл.²<small>X -1655 · Y 71 · Z 1175</small></li>
+<li><a href="/map.html#rent=B-03">B-03</a>　1034 бл.²<small>X -1617 · Y 71 · Z 1175</small></li>
+<li><a href="/map.html#rent=B-05">B-05</a>　654 бл.²<small>X -1580 · Y 71 · Z 1175</small></li>
+<li><a href="/map.html#rent=B-07">B-07</a>　953 бл.²<small>X -1517 · Y 71 · Z 1175</small></li>
+<li><a href="/map.html#rent=B-09">B-09</a>　1253 бл.²<small>X -1474 · Y 71 · Z 1175</small></li>
+<li><a href="/map.html#rent=B-11">B-11</a>　822 бл.²<small>X -1431 · Y 71 · Z 1175</small></li>
+<li><a href="/map.html#rent=B-13">B-13</a>　1091 бл.²<small>X -1212 · Y 71 · Z 1175</small></li>
+<li><a href="/map.html#rent=B-15">B-15</a>　953 бл.²<small>X -1169 · Y 71 · Z 1175</small></li>
+<li><a href="/map.html#rent=B-17">B-17</a>　1400 бл.²<small>X -1103 · Y 71 · Z 1175</small></li>
+<li><a href="/map.html#rent=B-19">B-19</a>　1427 бл.²<small>X -1059 · Y 71 · Z 1175</small></li>
+<li><a href="/map.html#rent=B-21">B-21</a>　979 бл.²<small>X -1015 · Y 71 · Z 1175</small></li>
+</ul></details>
+<details><summary>Валлетта · квартал C · 24</summary><ul>
+<li><a href="/map.html#rent=C-02">C-02</a>　826 бл.²<small>X -1650 · Y 71 · Z 1265</small></li>
+<li><a href="/map.html#rent=C-04">C-04</a>　1757 бл.²<small>X -1593 · Y 71 · Z 1265</small></li>
+<li><a href="/map.html#rent=C-06">C-06</a>　1318 бл.²<small>X -1519 · Y 71 · Z 1265</small></li>
+<li><a href="/map.html#rent=C-08">C-08</a>　1025 бл.²<small>X -1475 · Y 71 · Z 1265</small></li>
+<li><a href="/map.html#rent=C-10">C-10</a>　764 бл.²<small>X -1432 · Y 71 · Z 1265</small></li>
+<li><a href="/map.html#rent=C-12">C-12</a>　780 бл.²<small>X -1216 · Y 71 · Z 1265</small></li>
+<li><a href="/map.html#rent=C-14">C-14</a>　1023 бл.²<small>X -1174 · Y 71 · Z 1265</small></li>
+<li><a href="/map.html#rent=C-16">C-16</a>　823 бл.²<small>X -1107 · Y 71 · Z 1265</small></li>
+<li><a href="/map.html#rent=C-18">C-18</a>　1347 бл.²<small>X -1064 · Y 71 · Z 1265</small></li>
+<li><a href="/map.html#rent=C-20">C-20</a>　1539 бл.²<small>X -1018 · Y 71 · Z 1265</small></li>
+<li><a href="/map.html#rent=C-01">C-01</a>　722 бл.²<small>X -1656 · Y 71 · Z 1295</small></li>
+<li><a href="/map.html#rent=C-03">C-03</a>　1000 бл.²<small>X -1618 · Y 71 · Z 1295</small></li>
+<li><a href="/map.html#rent=C-05">C-05</a>　1021 бл.²<small>X -1580 · Y 71 · Z 1295</small></li>
+<li><a href="/map.html#rent=C-07">C-07</a>　1274 бл.²<small>X -1515 · Y 71 · Z 1295</small></li>
+<li><a href="/map.html#rent=C-09">C-09</a>　908 бл.²<small>X -1472 · Y 71 · Z 1295</small></li>
+<li><a href="/map.html#rent=C-11">C-11</a>　1216 бл.²<small>X -1429 · Y 71 · Z 1295</small></li>
+<li><a href="/map.html#rent=C-13">C-13</a>　1330 бл.²<small>X -1365 · Y 71 · Z 1295</small></li>
+<li><a href="/map.html#rent=C-15">C-15</a>　860 бл.²<small>X -1323 · Y 71 · Z 1295</small></li>
+<li><a href="/map.html#rent=C-17">C-17</a>　736 бл.²<small>X -1278 · Y 71 · Z 1295</small></li>
+<li><a href="/map.html#rent=C-19">C-19</a>　854 бл.²<small>X -1214 · Y 71 · Z 1295</small></li>
+<li><a href="/map.html#rent=C-21">C-21</a>　987 бл.²<small>X -1170 · Y 71 · Z 1295</small></li>
+<li><a href="/map.html#rent=C-23">C-23</a>　1095 бл.²<small>X -1104 · Y 71 · Z 1295</small></li>
+<li><a href="/map.html#rent=C-25">C-25</a>　1214 бл.²<small>X -1060 · Y 71 · Z 1295</small></li>
+<li><a href="/map.html#rent=C-27">C-27</a>　1404 бл.²<small>X -1014 · Y 71 · Z 1295</small></li>
+</ul></details>
+<details><summary>Валлетта · квартал D · 25</summary><ul>
+<li><a href="/map.html#rent=D-02">D-02</a>　918 бл.²<small>X -1650 · Y 71 · Z 1385</small></li>
+<li><a href="/map.html#rent=D-04">D-04</a>　1099 бл.²<small>X -1593 · Y 71 · Z 1385</small></li>
+<li><a href="/map.html#rent=D-06">D-06</a>　1664 бл.²<small>X -1510 · Y 71 · Z 1385</small></li>
+<li><a href="/map.html#rent=D-08">D-08</a>　1028 бл.²<small>X -1445 · Y 71 · Z 1385</small></li>
+<li><a href="/map.html#rent=D-10">D-10</a>　839 бл.²<small>X -1367 · Y 71 · Z 1385</small></li>
+<li><a href="/map.html#rent=D-12">D-12</a>　1095 бл.²<small>X -1323 · Y 71 · Z 1385</small></li>
+<li><a href="/map.html#rent=D-14">D-14</a>　1216 бл.²<small>X -1281 · Y 71 · Z 1385</small></li>
+<li><a href="/map.html#rent=D-16">D-16</a>　955 бл.²<small>X -1217 · Y 71 · Z 1385</small></li>
+<li><a href="/map.html#rent=D-18">D-18</a>　823 бл.²<small>X -1173 · Y 71 · Z 1385</small></li>
+<li><a href="/map.html#rent=D-20">D-20</a>　956 бл.²<small>X -1106 · Y 71 · Z 1385</small></li>
+<li><a href="/map.html#rent=D-22">D-22</a>　1214 бл.²<small>X -1062 · Y 71 · Z 1385</small></li>
+<li><a href="/map.html#rent=D-24">D-24</a>　1425 бл.²<small>X -1017 · Y 71 · Z 1385</small></li>
+<li><a href="/map.html#rent=D-01">D-01</a>　1346 бл.²<small>X -1647 · Y 71 · Z 1415</small></li>
+<li><a href="/map.html#rent=D-03">D-03</a>　874 бл.²<small>X -1590 · Y 71 · Z 1415</small></li>
+<li><a href="/map.html#rent=D-05">D-05</a>　810 бл.²<small>X -1517 · Y 71 · Z 1415</small></li>
+<li><a href="/map.html#rent=D-07">D-07</a>　1332 бл.²<small>X -1474 · Y 71 · Z 1415</small></li>
+<li><a href="/map.html#rent=D-09">D-09</a>　1062 бл.²<small>X -1431 · Y 71 · Z 1415</small></li>
+<li><a href="/map.html#rent=D-11">D-11</a>　1274 бл.²<small>X -1363 · Y 71 · Z 1415</small></li>
+<li><a href="/map.html#rent=D-13">D-13</a>　1023 бл.²<small>X -1319 · Y 71 · Z 1415</small></li>
+<li><a href="/map.html#rent=D-15">D-15</a>　844 бл.²<small>X -1278 · Y 71 · Z 1415</small></li>
+<li><a href="/map.html#rent=D-17">D-17</a>　1317 бл.²<small>X -1213 · Y 71 · Z 1415</small></li>
+<li><a href="/map.html#rent=D-19">D-19</a>　838 бл.²<small>X -1171 · Y 71 · Z 1415</small></li>
+<li><a href="/map.html#rent=D-21">D-21</a>　1396 бл.²<small>X -1103 · Y 71 · Z 1415</small></li>
+<li><a href="/map.html#rent=D-23">D-23</a>　1128 бл.²<small>X -1058 · Y 71 · Z 1415</small></li>
+<li><a href="/map.html#rent=D-25">D-25</a>　820 бл.²<small>X -1014 · Y 71 · Z 1415</small></li>
+</ul></details>
+<details><summary>Валлетта · квартал E · 10</summary><ul>
+<li><a href="/map.html#rent=E-02">E-02</a>　860 бл.²<small>X -1649 · Y 71 · Z 1505</small></li>
+<li><a href="/map.html#rent=E-04">E-04</a>　941 бл.²<small>X -1591 · Y 71 · Z 1505</small></li>
+<li><a href="/map.html#rent=E-06">E-06</a>　1028 бл.²<small>X -1510 · Y 71 · Z 1505</small></li>
+<li><a href="/map.html#rent=E-08">E-08</a>　838 бл.²<small>X -1444 · Y 71 · Z 1505</small></li>
+<li><a href="/map.html#rent=E-10">E-10</a>　811 бл.²<small>X -1357 · Y 71 · Z 1505</small></li>
+<li><a href="/map.html#rent=E-12">E-12</a>　1443 бл.²<small>X -1293 · Y 71 · Z 1505</small></li>
+<li><a href="/map.html#rent=E-14">E-14</a>　1103 бл.²<small>X -1216 · Y 71 · Z 1505</small></li>
+<li><a href="/map.html#rent=E-16">E-16</a>　844 бл.²<small>X -1172 · Y 71 · Z 1505</small></li>
+<li><a href="/map.html#rent=E-18">E-18</a>　1087 бл.²<small>X -1096 · Y 71 · Z 1505</small></li>
+<li><a href="/map.html#rent=E-20">E-20</a>　1528 бл.²<small>X -1029 · Y 71 · Z 1505</small></li>
+</ul></details>
+<details><summary>Привокзальный квартал · 56</summary><ul>
+<li><a href="/map.html#rent=P-01">P-01</a>　Театральная, 1 · 958 бл.²<small>X -30 · Y 71 · Z 2043</small></li>
+<li><a href="/map.html#rent=P-02">P-02</a>　Театральная, 2 · 1137 бл.²<small>X 28 · Y 71 · Z 2043</small></li>
+<li><a href="/map.html#rent=P-03">P-03</a>　Театральная, 3 · 1404 бл.²<small>X 84 · Y 71 · Z 2043</small></li>
+<li><a href="/map.html#rent=P-04">P-04</a>　Театральная, 4 · 1043 бл.²<small>X 227 · Y 71 · Z 2043</small></li>
+<li><a href="/map.html#rent=P-05">P-05</a>　Театральная, 5 · 1304 бл.²<small>X 277 · Y 71 · Z 2043</small></li>
+<li><a href="/map.html#rent=P-06">P-06</a>　Театральная, 6 · 1135 бл.²<small>X 337 · Y 71 · Z 2043</small></li>
+<li><a href="/map.html#rent=P-07">P-07</a>　Театральная, 7 · 1169 бл.²<small>X 755 · Y 71 · Z 2043</small></li>
+<li><a href="/map.html#rent=P-08">P-08</a>　Театральная, 8 · 1137 бл.²<small>X 819 · Y 71 · Z 2043</small></li>
+<li><a href="/map.html#rent=P-09">P-09</a>　Театральная, 9 · 958 бл.²<small>X 877 · Y 71 · Z 2043</small></li>
+<li><a href="/map.html#rent=P-10">P-10</a>　Театральная, 10 · 1135 бл.²<small>X 935 · Y 71 · Z 2043</small></li>
+<li><a href="/map.html#rent=P-11">P-11</a>　Театральная, 11 · 1390 бл.²<small>X 1004 · Y 71 · Z 2043</small></li>
+<li><a href="/map.html#rent=P-12">P-12</a>　Театральная, 12 · 1043 бл.²<small>X 1064 · Y 71 · Z 2043</small></li>
+<li><a href="/map.html#rent=P-13">P-13</a>　Театральная, 13 · 1137 бл.²<small>X 1122 · Y 71 · Z 2043</small></li>
+<li><a href="/map.html#rent=P-14">P-14</a>　Театральная, 14 · 1169 бл.²<small>X 1186 · Y 71 · Z 2043</small></li>
+<li><a href="/map.html#rent=P-15">P-15</a>　Олимпийская, 15 · 1404 бл.²<small>X -32 · Y 71 · Z 2172</small></li>
+<li><a href="/map.html#rent=P-16">P-16</a>　Олимпийская, 16 · 958 бл.²<small>X 34 · Y 71 · Z 2172</small></li>
+<li><a href="/map.html#rent=P-17">P-17</a>　Олимпийская, 17 · 1135 бл.²<small>X 92 · Y 71 · Z 2172</small></li>
+<li><a href="/map.html#rent=P-18">P-18</a>　Олимпийская, 18 · 1043 бл.²<small>X 144 · Y 71 · Z 2172</small></li>
+<li><a href="/map.html#rent=P-19">P-19</a>　Олимпийская, 19 · 1137 бл.²<small>X 221 · Y 71 · Z 2172</small></li>
+<li><a href="/map.html#rent=P-20">P-20</a>　Олимпийская, 20 · 1169 бл.²<small>X 285 · Y 71 · Z 2172</small></li>
+<li><a href="/map.html#rent=P-21">P-21</a>　Олимпийская, 21 · 1301 бл.²<small>X 335 · Y 71 · Z 2172</small></li>
+<li><a href="/map.html#rent=P-22">P-22</a>　Олимпийская, 22 · 1135 бл.²<small>X 755 · Y 71 · Z 2172</small></li>
+<li><a href="/map.html#rent=P-23">P-23</a>　Олимпийская, 23 · 1391 бл.²<small>X 869 · Y 71 · Z 2172</small></li>
+<li><a href="/map.html#rent=P-24">P-24</a>　Олимпийская, 24 · 958 бл.²<small>X 929 · Y 71 · Z 2172</small></li>
+<li><a href="/map.html#rent=P-25">P-25</a>　Олимпийская, 25 · 1137 бл.²<small>X 1012 · Y 71 · Z 2172</small></li>
+<li><a href="/map.html#rent=P-26">P-26</a>　Олимпийская, 26 · 1404 бл.²<small>X 1072 · Y 71 · Z 2172</small></li>
+<li><a href="/map.html#rent=P-27">P-27</a>　Олимпийская, 27 · 1043 бл.²<small>X 1128 · Y 71 · Z 2172</small></li>
+<li><a href="/map.html#rent=P-28">P-28</a>　Олимпийская, 28 · 1135 бл.²<small>X 1186 · Y 71 · Z 2172</small></li>
+<li><a href="/map.html#rent=P-29">P-29</a>　Олимпийская, 29 · 1137 бл.²<small>X -24 · Y 71 · Z 2197</small></li>
+<li><a href="/map.html#rent=P-30">P-30</a>　Олимпийская, 30 · 1305 бл.²<small>X 26 · Y 71 · Z 2197</small></li>
+<li><a href="/map.html#rent=P-31">P-31</a>　Олимпийская, 31 · 1169 бл.²<small>X 92 · Y 71 · Z 2197</small></li>
+<li><a href="/map.html#rent=P-32">P-32</a>　Олимпийская, 32 · 1135 бл.²<small>X 150 · Y 71 · Z 2197</small></li>
+<li><a href="/map.html#rent=P-33">P-33</a>　Олимпийская, 33 · 1390 бл.²<small>X 219 · Y 71 · Z 2197</small></li>
+<li><a href="/map.html#rent=P-34">P-34</a>　Олимпийская, 34 · 1137 бл.²<small>X 279 · Y 71 · Z 2197</small></li>
+<li><a href="/map.html#rent=P-35">P-35</a>　Олимпийская, 35 · 958 бл.²<small>X 755 · Y 71 · Z 2197</small></li>
+<li><a href="/map.html#rent=P-36">P-36</a>　Олимпийская, 36 · 1404 бл.²<small>X 821 · Y 71 · Z 2197</small></li>
+<li><a href="/map.html#rent=P-37">P-37</a>　Олимпийская, 37 · 1043 бл.²<small>X 877 · Y 71 · Z 2197</small></li>
+<li><a href="/map.html#rent=P-38">P-38</a>　Олимпийская, 38 · 1135 бл.²<small>X 929 · Y 71 · Z 2197</small></li>
+<li><a href="/map.html#rent=P-39">P-39</a>　Олимпийская, 39 · 1303 бл.²<small>X 1014 · Y 71 · Z 2197</small></li>
+<li><a href="/map.html#rent=P-40">P-40</a>　Олимпийская, 40 · 1137 бл.²<small>X 1070 · Y 71 · Z 2197</small></li>
+<li><a href="/map.html#rent=P-41">P-41</a>　Олимпийская, 41 · 1391 бл.²<small>X 1130 · Y 71 · Z 2197</small></li>
+<li><a href="/map.html#rent=P-42">P-42</a>　Олимпийская, 42 · 1169 бл.²<small>X 1180 · Y 71 · Z 2197</small></li>
+<li><a href="/map.html#rent=P-43">P-43</a>　Южная, 43 · 958 бл.²<small>X -30 · Y 71 · Z 2326</small></li>
+<li><a href="/map.html#rent=P-44">P-44</a>　Южная, 44 · 1135 бл.²<small>X 28 · Y 71 · Z 2326</small></li>
+<li><a href="/map.html#rent=P-45">P-45</a>　Южная, 45 · 1404 бл.²<small>X 94 · Y 71 · Z 2326</small></li>
+<li><a href="/map.html#rent=P-46">P-46</a>　Южная, 46 · 1043 бл.²<small>X 150 · Y 71 · Z 2326</small></li>
+<li><a href="/map.html#rent=P-47">P-47</a>　Южная, 47 · 1137 бл.²<small>X 227 · Y 71 · Z 2326</small></li>
+<li><a href="/map.html#rent=P-48">P-48</a>　Южная, 48 · 1169 бл.²<small>X 279 · Y 71 · Z 2326</small></li>
+<li><a href="/map.html#rent=P-49">P-49</a>　Южная, 49 · 1135 бл.²<small>X 343 · Y 71 · Z 2326</small></li>
+<li><a href="/map.html#rent=P-50">P-50</a>　Южная, 50 · 1304 бл.²<small>X 763 · Y 71 · Z 2326</small></li>
+<li><a href="/map.html#rent=P-51">P-51</a>　Южная, 51 · 1137 бл.²<small>X 813 · Y 71 · Z 2326</small></li>
+<li><a href="/map.html#rent=P-52">P-52</a>　Южная, 52 · 1390 бл.²<small>X 879 · Y 71 · Z 2326</small></li>
+<li><a href="/map.html#rent=P-53">P-53</a>　Южная, 53 · 958 бл.²<small>X 935 · Y 71 · Z 2326</small></li>
+<li><a href="/map.html#rent=P-54">P-54</a>　Южная, 54 · 1043 бл.²<small>X 1064 · Y 71 · Z 2326</small></li>
+<li><a href="/map.html#rent=P-55">P-55</a>　Южная, 55 · 1135 бл.²<small>X 1122 · Y 71 · Z 2326</small></li>
+<li><a href="/map.html#rent=P-56">P-56</a>　Южная, 56 · 1404 бл.²<small>X 1178 · Y 71 · Z 2326</small></li>
+</ul></details>
+</section>
 </main>
 <footer class="shell"><a href="/">Malta Land</a><span>Агентство недвижимости <i>✠</i> Survival</span><a href="/guide.html#housing">Правила аренды</a></footer>
 <div id="toast" role="status" hidden></div></body></html>

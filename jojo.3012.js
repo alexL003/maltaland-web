@@ -62,7 +62,7 @@ async function copy(s){
 }
 function drawer(open){
  open=open&&phone.matches;root.classList.toggle('drawer',open);$('shade').hidden=!open;$('open').setAttribute('aria-expanded',open);
- for(const e of [viewer,$('details'),document.querySelector('header'),document.querySelector('.mobile'),document.querySelector('footer')])e.inert=open;
+ for(const e of [viewer,$('details'),document.querySelector('header'),document.querySelector('.mobile'),document.querySelector('footer'),$('atlasIndex')])e.inert=open;
  if(open){$('dismiss').focus({preventScroll:true});locate()}else if(phone.matches)$('open').focus({preventScroll:true});
 }
 function locate(){const el=$('results').querySelector('[aria-current]');if(!el)return;
@@ -92,7 +92,7 @@ function go(id,fromList=false,push=true){
  const ordinal=rows.filter(x=>x.type===r.type).indexOf(r)+1;
  $('folio').textContent=(r.note||kinds[r.type])+'  ·  '+String(ordinal).padStart(2,'0');
  $('name').textContent=r.name;$('subtitle').textContent=r.role;
- document.title=r.name+' в 3D · Атлас JoJo | Malta Land';$('badge').textContent=r.tag;
+ $('badge').textContent=r.tag;
  canvas.setAttribute('aria-label','3D · '+r.name+'. Стрелки поворачивают, плюс и минус меняют масштаб.');
  viewer.style.setProperty('--glow',({chariot_requiem:'#98695b',karl_kronen:'#8d685c',star_platinum:'#744257',shadow_the_world:'#71495b'})[id]||['#753e4d','#71432b','#514366'][r.type]);
  detail(r);variations();loadModel();
@@ -206,7 +206,7 @@ canvas.onkeydown=e=>{
 };
 function enlarge(){
  const on=root.classList.toggle('enlarged');
- for(const el of [document.querySelector('header'),$('browser'),document.querySelector('.mobile'),$('details'),document.querySelector('footer')])el.inert=on;
+ for(const el of [document.querySelector('header'),$('browser'),document.querySelector('.mobile'),$('details'),document.querySelector('footer'),$('atlasIndex')])el.inert=on;
  $('full').innerHTML=svg(on?'close':'expand');$('full').title=on?'Выйти из полноэкранного режима':'На весь экран';$('full').setAttribute('aria-label',$('full').title);
  canvas.focus({preventScroll:true});paint()
 }
@@ -223,7 +223,8 @@ all('[data-short]').forEach(b=>b.onclick=()=>{category(Number(b.dataset.short));
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-copy]');if(b){copy(b.dataset.copy);return}
  const a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.shiftKey||e.metaKey||!L.has(a.hash.slice(1)))return;
- e.preventDefault();go(a.hash.slice(1),!!a.closest('#results'))
+ e.preventDefault();go(a.hash.slice(1),!!a.closest('#results'));
+ if(a.closest('#atlasIndex'))canvas.focus({preventScroll:true})
 });
 window.addEventListener('popstate',()=>go(location.hash.slice(1),false,false));
 go(location.hash.slice(1),false,false)

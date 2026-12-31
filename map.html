@@ -1,15 +1,44 @@
 <!doctype html>
 <html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Карта города — Malta Land</title>
+<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Карта города Malta Land в Minecraft — районы и адреса</title>
 <meta name="theme-color" content="#150f12">
-<meta name="description" content="Живая карта города Malta Land в Minecraft. Найди себя и друзей по нику, исследуй 25 мест столицы, от Зала народов до леса Мизеб.">
-<link rel="canonical" href="https://maltaland.online/map.html"><link rel="icon" href="/malta-192.png">
+<meta name="description" content="Найди спавн, Зал народов и Зимний дворец. Изучи 25 мест города Malta Land, выбери район и открой нужный дом по адресу на карте.">
+<link rel="canonical" href="https://maltaland.online/map.html">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Malta Land">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://maltaland.online/map.html">
+<meta property="og:title" content="Карта города Malta Land в Minecraft — районы и адреса">
+<meta property="og:description" content="Найди спавн, Зал народов и Зимний дворец. Изучи 25 мест города Malta Land, выбери район и открой нужный дом по адресу на карте.">
+<meta property="og:image" content="https://maltaland.online/malta-palace.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Зимний дворец и фонтаны на сервере Malta Land в Minecraft">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Зимний дворец и фонтаны на сервере Malta Land в Minecraft">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://maltaland.online/map.html",
+  "inLanguage": "ru",
+  "isPartOf": {
+    "@type": "WebSite",
+    "url": "https://maltaland.online/",
+    "name": "Malta Land"
+  },
+  "description": "Найди спавн, Зал народов и Зимний дворец. Изучи 25 мест города Malta Land, выбери район и открой нужный дом по адресу на карте.",
+  "name": "Карта города Malta Land в Minecraft — районы и адреса"
+}</script>
+<script defer src="/paths.3112.js?v=016ff463f8"></script>
+<link rel="icon" href="/malta-192.png">
 <link rel="preconnect" href="https://malta-city-map.flutteringdugong512.chatgpt.site" crossorigin>
 <link rel="preload" href="/Manrope_400Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/map.315.css?v=46bc4bcaa2">
+<link rel="stylesheet" href="/map.315.css?v=349a07e462">
 <script src="/ml-rent-addresses.js?v=09a69f5df9" defer></script>
-<script src="/map.316.js?v=a2b2edc83d" data-alternate="https://map.maltaland.online:28015" data-api="https://malta-city-map.flutteringdugong512.chatgpt.site" defer></script></head>
+<script src="/map.316.js?v=2f52fae26d" data-alternate="https://map.maltaland.online:28015" data-api="https://malta-city-map.flutteringdugong512.chatgpt.site" defer></script><noscript><style>body,main{overflow:auto}main,aside,#locations{display:block!important;height:auto;max-height:none}#area,#placeSearch,.placeOptions,.tabs,#state{display:none!important}.location small{display:block}</style></noscript></head>
 <body>
 <header>
  <a href="/" class="brand"><img alt="" src="/malta-192.png" width="46" height="46">Malta Land</a>
@@ -39,7 +68,7 @@
  <aside>
   <div class="tabs" role="group" aria-label="Поиск на карте">
    <button type="button" id="placesTab" aria-pressed="true" aria-controls="locations">Места <b>25</b></button>
-   <button type="button" id="peopleTab" aria-pressed="false" aria-controls="players">Игроки <b id="liveTotal">—</b></button>
+   <a id="peopleLink" rel="nofollow" href="/map-live.html">Игроки ↗</a>
   </div>
   <section id="locations" aria-label="Места города">
    <form id="placeSearch" role="search" aria-label="Поиск мест">
@@ -50,19 +79,35 @@
     <label title="Подписи мест на карте"><input id="labels" type="checkbox" checked><span>Подписи</span></label>
     <button type="button" id="whole" title="Показать весь город"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg>Весь город</button>
    </div>
-   <div id="placesList"></div>
+   <div id="placesList">
+<a class="location" href="#place=1"><span>01</span><span>Зал народов<small>X 1093 · Z 242 · Здание с большим куполом к востоку от площади Великого магистра.</small></span></a>
+<a class="location" href="#place=2"><span>02</span><span>Площадь Солнца<small>X -464 · Z 242 · Круглая площадь с лучами аллей в западной части столицы.</small></span></a>
+<a class="location" href="#place=3"><span>03</span><span>Зимний дворец<small>X 1093 · Z -1220 · Императорская резиденция к северу от спавна. Со стороны города к ней ведёт площадь с фонтанами.</small></span></a>
+<a class="location" href="#place=4"><span>04</span><span>Жилой сектор Валлетты<small>X -1312 · Z 1266 · Кварталы жилых домов с зелёными дворами к югу от Мдины.</small></span></a>
+<a class="location" href="#place=5"><span>05</span><span>Пассажирский порт Ла-Валетт<small>X -1864 · Z -286 · Причалы пассажирских кораблей и океанских лайнеров на западной набережной.</small></span></a>
+<a class="location" href="#place=6"><span>06</span><span>Биргу · квартал Ренессанса<small>X -1406 · Z -622 · Район итальянского Ренессанса у пассажирского порта.</small></span></a>
+<a class="location" href="#place=7"><span>07</span><span>Готический квартал Мдины<small>X -1340 · Z 246 · Готический район между набережной и площадью Солнца.</small></span></a>
+<a class="location" href="#place=8"><span>08</span><span>Министерство обороны<small>X 204 · Z -536 · Ведомство на западной стороне правительственного квартала, по дороге от спавна к центру.</small></span></a>
+<a class="location" href="#place=9"><span>09</span><span>Министерство пропаганды<small>X 1630 · Z -684 · Ведомство к востоку от спавна, напротив дворцового комплекса.</small></span></a>
+<a class="location" href="#place=10"><span>10</span><span>Имперская арена<small>X 1810 · Z 242 · Ипподром к востоку от Зала народов. Здесь проходят гонки на колесницах, гладиаторские бои, рыцарские турниры и навмахия.</small></span></a>
+<a class="location" href="#place=11"><span>11</span><span>Деловой центр Слимы<small>X -80 · Z -1666 · Деловой район на северной набережной. Здесь расположен бизнес-центр столицы.</small></span></a>
+<a class="location" href="#place=12"><span>12</span><span>Вулкан Мелькарт<small>X 290 · Z -2570 · Вулкан на скалистом острове к северу от делового центра.</small></span></a>
+<a class="location" href="#place=13"><span>13</span><span>Остров Святого Павла<small>X 1360 · Z -2522 · Остров между вулканом Мелькарт и военно-морским портом.</small></span></a>
+<a class="location" href="#place=14"><span>14</span><span>Военно-морской порт<small>X 2240 · Z -2170 · Восточная гавань императорского флота. Здесь швартуются военные корабли и подводные лодки.</small></span></a>
+<a class="location" href="#place=15"><span>15</span><span>АЭС<small>X -1994 · Z 2296 · Атомная электростанция у юго-западной стены города.</small></span></a>
+<a class="location" href="#place=16"><span>16</span><span>Промышленный район Марсы<small>X -1294 · Z 1830 · Промышленная зона у южных доков, к северо-востоку от АЭС.</small></span></a>
+<a class="location" href="#place=17"><span>17</span><span>Привокзальный жилой квартал<small>X 558 · Z 2170 · Жилой сектор у южной стены. В центре района расположен железнодорожный вокзал.</small></span></a>
+<a class="location" href="#place=18"><span>18</span><span>Площадь Великого магистра<small>X 341 · Z 242 · Центральная площадь перед Залом народов. В центре выложен мальтийский крест.</small></span></a>
+<a class="location" href="#place=19"><span>19</span><span>Имперский Колизей · PvP<small>X 1514 · Z 1734 · Арена для PvP-боёв в форме Колизея, к западу от аэропорта.</small></span></a>
+<a class="location" href="#place=20"><span>20</span><span>Артиллерия · PvP<small>X 1910 · Z 2724 · Площадка для артиллерийских боёв между игроками за южной стеной.</small></span></a>
+<a class="location" href="#place=21"><span>21</span><span>Артиллерийский полигон<small>X 2472 · Z 2174 · Стрельбище к югу от аэропорта. Артиллеристы поражают мишени и зарабатывают лиры.</small></span></a>
+<a class="location" href="#place=22"><span>22</span><span>Аэропорт Лука<small>X 2190 · Z 1766 · Аэропорт на юго-востоке города. Ориентир с воздуха — пересекающиеся взлётные полосы.</small></span></a>
+<a class="location" href="#place=23"><span>23</span><span>Квартал Виктория<small>X 1920 · Z 1064 · Восточный район между Имперской ареной и аэропортом.</small></span></a>
+<a class="location" href="#place=24"><span>24</span><span>Центральный район<small>X -422 · Z -760 · Центральные кварталы между деловым центром Слимы и площадью Солнца.</small></span></a>
+<a class="location" href="#place=25"><span>25</span><span>Лес Мизеб<small>X 3080 · Z -2578 · Северо-восточный лес за военно-морским портом. По преданиям, здесь обитают Эль Сильбон и другие мистические существа.</small></span></a>
+</div>
    <p id="noPlace" role="status" hidden>Введи название места, номер от 1 до 25 или адрес дома, например P-12.</p>
   </section>
-  <section id="players" aria-label="Игроки" hidden>
-  <form id="search" role="search">
-   <label for="nickname">Найти себя или друга</label>
-   <div><input id="nickname" placeholder="Ник в Minecraft" autocomplete="off" spellcheck="false" maxlength="24"><button aria-label="Найти на карте" title="Найти на карте"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="M15 15L21 21"/></svg></button></div>
-  </form>
-  <button class="place" id="spawn" aria-label="Вернуться к спавну города"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#f6d69d" d="M14 3L19 0L15 12L28 9L25 14L28 19L15 16L19 28L14 25L9 28L12 16L0 19L3 14L0 9L12 12L9 0Z"/></svg><span>Спавн города<small>X 1093　Z −687</small></span></button>
-  <div id="here"><h2>Игроки на карте</h2><b id="count">—</b></div>
-  <div id="list"></div>
-  <p class="hint"><a href="/rent.html" style="color:var(--gold);font-weight:700">Агентство недвижимости ↗</a><br>Выбери ник, чтобы следовать за игроком. Перетащи карту для свободного обзора.</p>
-  </section>
  </aside>
-</main><noscript>Включи JavaScript для просмотра карты и движения игроков.</noscript>
+</main><noscript>Для интерактивной карты включи JavaScript. Адреса и координаты доступны в списке мест.</noscript>
 </body></html>

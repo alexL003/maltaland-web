@@ -34,9 +34,6 @@
   const view=MaltaViewer($('skin'),true);
   let stop=0,expires=0,seq=0;
   const message=(s,error=false)=>{text('passportStatus',s);$('passportStatus').classList.toggle('error',error)};
-  get(api+'ratings',{},6500).catch(()=>{
-   if(!seq)message('Связь с кабинетом Survival пока не установлена. Можно посмотреть образец паспорта.',true)
-  });
   function close(msg){
    seq++;clearTimeout(stop);expires=0;view.clear();
    for(const id of ['nick','first','rank','serial','jobs','stand','homes','balance','stats','expiry'])text(id,'');
@@ -132,13 +129,18 @@
    $('reload').disabled=true;
    try{
     const d=await get(api+'ratings');
-    if(!d.boards||!d.updated)throw Error('response');
+    if(d.optIn!==true||!d.boards||!d.updated)throw Error('response');
     data=d;paint()
    }catch{
-    text('published',data?'Показаны последние полученные данные. Связь с Survival восстанавливается.':'Соединение с Survival не установлено.');
-    if(!data){state.hidden=false;state.textContent='Сервер рейтингов пока недоступен. Результаты появятся после подключения.'}
+    data=null;
+    $('rows').replaceChildren();$('podium').replaceChildren();
+    $('results').hidden=$('podium').hidden=true;
+    text('published','Связь с Survival восстанавливается.');
+    state.hidden=false;state.textContent='Сервер рейтингов пока недоступен. Результаты появятся после подключения.';
    }finally{$('reload').disabled=false}
   }
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+  window.addEventListener('pageshow',e=>{if(e.persisted)refresh()});
   $('reload').onclick=refresh;paint();refresh();setInterval(()=>{if(!document.hidden)refresh()},60000)
  }
  async function cars(){
@@ -202,6 +204,7 @@
    }
   }
   function filter(){
+   if(!cars?.length)return;
    const q=$('carSearch').value.toLowerCase().trim(),group=$('group').value,mode=$('sort').value;
    visible=cars.filter(c=>(!group||group===c.group)&&(!$('selling').checked||c.price!=null)&&(c.name+' '+c.trim+' '+c.id.replaceAll('_',' ')).toLowerCase().includes(q));
    const monetary=c=>c.price;
