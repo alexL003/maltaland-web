@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://malta-city-map.flutteringdugong512.chatgpt.site" crossorigin>
 <link rel="preload" href="/Manrope_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/map.315.css?v=46bc4bcaa2">
-<script src="/map.315.js?v=2a8ad43dda" data-alternate="https://map.maltaland.online:28015" data-api="https://malta-city-map.flutteringdugong512.chatgpt.site" defer></script></head>
+<script src="/ml-rent-addresses.js?v=09a69f5df9" defer></script>
+<script src="/map.316.js?v=a2b2edc83d" data-alternate="https://map.maltaland.online:28015" data-api="https://malta-city-map.flutteringdugong512.chatgpt.site" defer></script></head>
 <body>
 <header>
  <a href="/" class="brand"><img alt="" src="/malta-192.png" width="46" height="46">Malta Land</a>
@@ -43,14 +44,14 @@
   <section id="locations" aria-label="Места города">
    <form id="placeSearch" role="search" aria-label="Поиск мест">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15L21 21"/></svg>
-    <input id="placeQuery" type="search" aria-label="Название места или номер" placeholder="Место или номер" maxlength="64" autocomplete="off" spellcheck="false">
+    <input id="placeQuery" type="search" aria-label="Название места или номер" placeholder="Место или дом A-01" maxlength="64" autocomplete="off" spellcheck="false">
    </form>
    <div class="placeOptions">
     <label title="Подписи мест на карте"><input id="labels" type="checkbox" checked><span>Подписи</span></label>
     <button type="button" id="whole" title="Показать весь город"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg>Весь город</button>
    </div>
    <div id="placesList"></div>
-   <p id="noPlace" role="status" hidden>Такого места нет. Введи часть названия или номер от 1 до 25.</p>
+   <p id="noPlace" role="status" hidden>Введи название места, номер от 1 до 25 или адрес дома, например P-12.</p>
   </section>
   <section id="players" aria-label="Игроки" hidden>
   <form id="search" role="search">
@@ -60,7 +61,7 @@
   <button class="place" id="spawn" aria-label="Вернуться к спавну города"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#f6d69d" d="M14 3L19 0L15 12L28 9L25 14L28 19L15 16L19 28L14 25L9 28L12 16L0 19L3 14L0 9L12 12L9 0Z"/></svg><span>Спавн города<small>X 1093　Z −687</small></span></button>
   <div id="here"><h2>Игроки на карте</h2><b id="count">—</b></div>
   <div id="list"></div>
-  <p class="hint">Выбери ник, чтобы следовать за игроком. Перетащи карту для свободного обзора.</p>
+  <p class="hint"><a href="/rent.html" style="color:var(--gold);font-weight:700">Агентство недвижимости ↗</a><br>Выбери ник, чтобы следовать за игроком. Перетащи карту для свободного обзора.</p>
   </section>
  </aside>
 </main><noscript>Включи JavaScript для просмотра карты и движения игроков.</noscript>

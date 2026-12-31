@@ -77,6 +77,10 @@
 .civicnav a:hover{color:white}
 .civicnav i{font-style:normal;color:#e1b06a}
 @media(max-width:450px){.civicnav{gap:10px}.civicnav i{display:none}}
+.civicnav{flex-wrap:wrap;gap:clamp(12px,3vw,60px)}
+@media(max-width:850px){.civicnav{display:grid;grid-template-columns:1fr 1fr;gap:14px 5px;text-align:center}.civicnav i{display:none}}
+@media(min-width:941px) and (max-width:1180px){header .bar{grid-template-columns:auto 1fr auto}header .quick{gap:1.55vw}}
+@media(min-width:1641px) and (max-width:1800px){header nav#links{gap:.89vw;font-size:.88rem}}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -107,7 +111,7 @@
 <header>
 <div class="bar">
 <a class="brand" href="#home"><img src="malta-192.png" alt="" style="aspect-ratio:1">Malta Land</a>
-<nav id="links" aria-label="Основная навигация"><a href="/passport.html">Паспорт</a><a href="/ratings.html">Зал славы</a><a href="/cars.html">Автосалон</a><a href="/map.html">Карта</a><a href="/commands.html">Команды</a>
+<nav id="links" aria-label="Основная навигация"><a href="/passport.html">Паспорт</a><a href="/ratings.html">Зал славы</a><a href="/cars.html">Автосалон</a><a href="/rent.html">Жильё</a><a href="/map.html">Карта</a><a href="/commands.html">Команды</a>
 <a href="/guide.html">Справочник</a>
 <a href="/jobs.html">Профессии</a>
 <a href="#about">О сервере</a>
@@ -116,7 +120,7 @@
 <button data-gallery>Галерея</button>
 <a href="#faq">Вопросы</a>
 </nav>
-<div class="quick"><a href="/passport.html">Паспорт</a><a href="/ratings.html">Зал славы</a><a href="/cars.html">Автосалон</a><a href="/map.html">Карта</a></div><div class="side">
+<div class="quick"><a href="/passport.html">Паспорт</a><a href="/ratings.html">Зал славы</a><a href="/cars.html">Автосалон</a><a href="/rent.html">Жильё</a><a href="/map.html">Карта</a></div><div class="side">
 <a href="https://t.me/Maltaimperium_bot" aria-label="Бот в Telegram" title="Telegram" target="_blank" rel="noopener"><svg><use href="#tg"/></svg></a>
 <a href="https://discord.gg/E2Y2Xzu32" aria-label="Discord" title="Discord" target="_blank" rel="noopener"><svg><use href="#dc"/></svg></a>
 <button class="guide" data-start><svg><use href="#book"/></svg>Как играть</button>
@@ -147,7 +151,7 @@
 <button class="full" data-gallery aria-label="На весь экран"><svg><use href="#expand"/></svg><span>На весь экран</span></button>
 </div>
 </section>
-<div class="civicnav"><a href="/passport.html">Личный кабинет</a><i aria-hidden="true">✠</i><a href="/ratings.html">Зал славы</a><i aria-hidden="true">✠</i><a href="/cars.html">Автосалон 3D</a></div>
+<div class="civicnav"><a href="/passport.html">Личный кабинет</a><i aria-hidden="true">✠</i><a href="/ratings.html">Зал славы</a><i aria-hidden="true">✠</i><a href="/cars.html">Автосалон 3D</a><i aria-hidden="true">✠</i><a href="/rent.html">Агентство недвижимости</a></div>
 <div class="paths"><div><a href="/commands.html"><svg aria-hidden="true"><use href="#book"/></svg><span><b>Команды игрока</b><small>Поиск и примеры</small></span></a><a href="/jobs.html"><svg aria-hidden="true"><use href="#case"/></svg><span><b>Профессии</b><small>Задания и награды</small></span></a><a href="/guide.html#phone"><svg aria-hidden="true"><use href="#ico-phone"/></svg><span><b>Смартфон</b><small>Карта, банк и адреса</small></span></a><a href="/guide.html#rescue"><svg aria-hidden="true"><use href="#cross"/></svg><span><b>Служба 112</b><small>Вызовы и дежурства</small></span></a></div></div>
 <section class="content" id="about">
 <div class="eyebrow"><i></i>О сервере<i></i></div>
@@ -173,7 +177,7 @@
 <details name="stories" data-photo="9"><summary>Артиллерия городской обороны</summary>
 <p>Возьми под управление шагающую башню с двумя орудиями. На дежурстве тебе предстоит найти на карте мишень за городом и поразить её до конца отсчёта.</p>
 <a class="inline" href="#artillery">Как заступить на дежурство</a></details>
-<details name="stories" data-photo="16"><summary>Свой дом в городе</summary><p>Осмотрись в центре, выбери квартиру и узнай условия аренды. Перед оплатой проверь срок аренды и границы квартиры. Сохрани адрес в телефоне, чтобы найти дорогу назад.</p><a href="/guide.html#housing" class="inline">Дом, аренда и земли</a></details>
+<details name="stories" data-photo="16"><summary>Свой дом в городе</summary><p>В Валлетте и Привокзальном квартале 149 домов для аренды. Выбери участок на плане, рассчитай стоимость и найди табличку дома на карте города.</p><a href="/rent.html" class="inline">Агентство недвижимости</a></details>
 <details name="stories" data-photo="10"><summary>Стенды из «ДжоДжо»</summary><p>Призови стенд — воплощение твоей жизненной энергии из мира JoJo’s Bizarre Adventure. Одни стенды останавливают время, другие лечат союзников. В тренировочном зале можно опробовать их приёмы.</p><a class="inline" href="/jojo.html">Атлас стендов и предметов в 3D</a></details>
 </div>
 </div>
@@ -307,7 +311,7 @@
 </section>
 </main>
 <footer><div><a class="brand" href="#home"><img src="malta-192.png" alt="" style="aspect-ratio:1">Malta Land</a>
-<span>maltaland.online</span><a href="/guide.html">Справочник</a><a href="/passport.html">Паспорт</a><a href="/ratings.html">Зал славы</a><a href="/cars.html">Автосалон</a><a href="/map.html">Карта</a><a href="/commands.html">Команды</a><a href="/jobs.html">Профессии</a>
+<span>maltaland.online</span><a href="/guide.html">Справочник</a><a href="/passport.html">Паспорт</a><a href="/ratings.html">Зал славы</a><a href="/cars.html">Автосалон</a><a href="/rent.html">Жильё</a><a href="/map.html">Карта</a><a href="/commands.html">Команды</a><a href="/jobs.html">Профессии</a>
 <a href="https://t.me/Maltaimperium_bot" target="_blank" rel="noopener"><svg><use href="#tg"/></svg>Telegram</a>
 <a href="https://discord.gg/E2Y2Xzu32" target="_blank" rel="noopener"><svg><use href="#dc"/></svg>Discord</a>
 </div><small>Независимый проект. Не связан с Mojang Studios или Microsoft.</small></footer>

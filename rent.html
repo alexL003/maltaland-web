@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#160f13"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://map.maltaland.online:28015; img-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Агентство недвижимости — аренда домов в Malta Land</title>
+<meta name="description" content="Выбери дом на плане Валлетты или Привокзального квартала в Malta Land. Узнай координаты таблички, размер участка и стоимость аренды в лирах.">
+<link rel="canonical" href="https://maltaland.online/rent.html"><link rel="icon" href="/malta-192.png">
+<link rel="preload" href="/CormorantGaramond_700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/ml-civic.3112.css?v=3e0cd6f3df">
+<link rel="stylesheet" href="/ml-rent.css?v=cc7d987d73">
+<script src="/ml-rent-addresses.js?v=09a69f5df9" defer></script>
+<script src="/ml-rent.js?v=2c122baf18" defer></script></head>
+<body data-page="rent">
+<header><div class="shell mast"><a class="brand" href="/"><img src="/malta-192.png" width="48" height="48" alt="">Malta Land</a><nav aria-label="Разделы сайта"><a href="/passport.html">Паспорт</a><a href="/ratings.html">Зал славы</a><a href="/cars.html">Автосалон</a><a href="/rent.html" aria-current="page">Жильё</a><a href="/map.html">Карта</a><a href="/guide.html">Справочник</a></nav></div></header>
+<main class="shell">
+<div class="line intro"><div><div class="kicker">Survival &nbsp; / &nbsp; Аренда жилья</div><h1>Агентство недвижимости</h1></div><a class="textlink" href="#how">Как снять дом ↓</a></div>
+<noscript>Для интерактивного плана включи JavaScript. В Валлетте 93 дома, в Привокзальном квартале ещё 56. Условия и занятость проверь в игре на табличке у дома.</noscript>
+<section id="finder" aria-label="Подбор дома" hidden>
+<div class="districts" role="group" aria-label="Районы">
+<button id="valletta" aria-pressed="true">Валлетта <b>93</b></button>
+<button id="station" aria-pressed="false">Привокзальный <b>56</b></button>
+<span class="note">149 домов в двух районах</span>
+</div>
+<div class="estate">
+<div class="atlas">
+<div class="mapbar">
+<span class="compass" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor"/><path d="M16 1l5 15H11Z" fill="#e2515e"/><path d="M16 31l5-15H11Z" fill="currentColor"/></svg>С</span>
+<span id="caption">Выбери дом на плане</span>
+<div class="zoom"><button id="minus" aria-label="Отдалить">−</button><button id="fit">Весь район</button><button id="plus" aria-label="Приблизить">+</button></div></div>
+<div id="frame" tabindex="0" role="region" aria-label="План домов. Перемещай план прокруткой или выбери адрес в каталоге.">
+<div id="sheet"><img id="photo" alt="" draggable="false"><div id="plots"></div></div></div>
+<div class="legend"><span><i></i>Выбранный дом</span><span><i></i>Табличка аренды</span><button id="centre">К дому ⌖</button></div>
+</div>
+<article class="deed" id="deed" aria-labelledby="name">
+<div class="ribbon"><span id="districtName"></span><button id="save" aria-pressed="false" title="В избранное" aria-label="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4q0-2 2-2h10q2 0 2 2v17l-7-5-7 5z"/></svg></button></div>
+<div aria-live="polite" aria-atomic="true"><h2 id="name"></h2><p id="address"></p></div>
+<dl class="facts">
+<div><dt>Размер участка</dt><dd id="size"></dd></div>
+<div><dt>Табличка</dt><dd id="side"></dd></div>
+</dl>
+<button id="xyz" title="Скопировать координаты таблички"><span id="point"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg></button>
+<div class="cost"><label for="days">Срок аренды<select id="days"><option value="5">5 суток</option><option value="10">10 суток</option><option value="15">15 суток</option><option value="20">20 суток</option><option value="25">25 суток</option><option value="30">30 суток</option></select></label>
+<div>Стоимость<output id="sum" for="days">500 лир</output></div></div>
+<p class="terms" id="terms">Расчёт по тарифу 500 лир за 5 суток. Занятость и цену проверь на табличке в игре.</p>
+<div class="actions"><a class="primary" id="go" href="/map.html">На карте города <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" id="share" aria-label="Скопировать ссылку на дом" title="Скопировать ссылку на дом"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m2 5a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg></button></div>
+</article></div>
+<div class="line sectionhead"><h2>Каталог домов</h2><span class="note" role="status" id="matches"></span></div>
+<div class="filters" role="search" aria-label="Поиск по обоим районам">
+<input id="query" type="search" maxlength="60" aria-label="Адрес или номер дома в обоих районах" placeholder="Улица или номер дома, например P-12" autocomplete="off">
+<select id="street" aria-label="Район, квартал или улица"><option value="">Все районы</option><optgroup label="Валлетта"><option value="v">Вся Валлетта</option><option value="A">Квартал A</option><option value="B">Квартал B</option><option value="C">Квартал C</option><option value="D">Квартал D</option><option value="E">Квартал E</option></optgroup><optgroup label="Привокзальный"><option value="s">Весь Привокзальный</option><option>Театральная</option><option>Олимпийская</option><option>Южная</option></optgroup></select>
+<select id="sort" aria-label="Сортировка"><option value="id">По адресу</option><option value="big">Сначала крупные участки</option><option value="small">Сначала компактные</option></select>
+<button class="secondary" id="saved" aria-pressed="false">Избранное <b id="savedCount">0</b></button>
+</div>
+<div id="list"></div>
+<div id="empty" hidden><p id="noResult"></p><button class="textlink" id="reset">Показать все дома</button></div>
+<div id="pages"><button id="prev" class="secondary" aria-label="Предыдущая страница">←</button><span id="page"></span><button id="next" class="secondary" aria-label="Следующая страница">→</button></div>
+</section>
+<section id="how"><h2>Как снять дом</h2>
+<ol><li><b>Найди адрес</b>Выбери дом на плане и открой карту города. Золотая отметка указывает на табличку аренды. Координаты можно скопировать в карточке.</li>
+<li><b>Проверь табличку</b>Зайди на Survival и подойди к дому. Нажми на табличку Lands и проверь, свободен ли дом. Сверь цену и срок перед оплатой в игре.</li>
+<li><b>Обустраивай интерьер</b>Меняй только разрешённую часть интерьера. Сохрани фасад и двор. Продлевай аренду по 5 суток, всего до 30 суток.</li></ol></section>
+</main>
+<footer class="shell"><a href="/">Malta Land</a><span>Агентство недвижимости <i>✠</i> Survival</span><a href="/guide.html#housing">Правила аренды</a></footer>
+<div id="toast" role="status" hidden></div></body></html>
