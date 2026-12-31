@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#160f13"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://map.maltaland.online:28015; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Имперский автосалон — Malta Land</title><meta name="description" content="Машины Malta Land в 3D. Вращай автомобили и гоночные болиды, сравнивай цены в лирах и выбирай транспорт для города."><link rel="canonical" href="https://maltaland.online/cars.html">
+<link rel="icon" href="/malta-192.png"><link rel="preload" href="/CormorantGaramond_700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/ml-civic.3112.css?v=e20142d65f"><script src="/ml-view.3112.js?v=a23d999839" defer></script><script src="/ml-civic.3112.js?v=742ffafe73" defer></script>
+</head><body data-page="cars">
+<header><div class="shell mast"><a class="brand" href="/"><img src="/malta-192.png" width="48" height="48" alt=""> Malta Land</a><nav aria-label="Разделы сайта"><a href="/passport.html">Паспорт</a><a href="/ratings.html">Зал славы</a><a href="/cars.html" aria-current="page">Автосалон</a><a href="/map.html">Карта</a><a href="/guide.html">Справочник</a></nav></div></header>
+<main class="shell"><noscript>Для просмотра включи JavaScript в браузере.</noscript>
+<div class="line intro"><div><div class="kicker">Malta Motors</div><h1>Имперский автосалон</h1></div><span class="note" id="inventory" role="status">Загружаем каталог…</span></div>
+<div class="showroom">
+ <div class="stage">
+  <div class="stagebar"><span id="label">3D</span><button id="reset" title="Вернуть исходный ракурс">Сбросить вид</button></div>
+  <div class="turntable"><canvas tabindex="0" id="car" aria-label="3D-модель автомобиля. Стрелки вращают, плюс и минус меняют масштаб."></canvas><div id="modelState" class="notice" role="status">Загружаем модель…</div></div>
+  <div class="controls"><button id="prev" aria-label="Предыдущий автомобиль">‹</button><button id="smaller" aria-label="Уменьшить">−</button><span>Вращай модель</span><button id="bigger" aria-label="Увеличить">+</button><button id="next" aria-label="Следующий автомобиль">›</button></div>
+ </div>
+ <section class="spec"><div id="kind" class="kicker"></div>
+  <h2 id="carName">Автомобиль</h2>
+  <div id="price"></div><div id="offer" class="note"></div>
+  <dl id="features"></dl><button class="primary" id="buy" hidden></button><p class="note" id="buyHint"></p>
+ </section>
+</div>
+<div id="filters"><input type="search" id="carSearch" maxlength="64" placeholder="Поиск по марке и модели" aria-label="Марка или модель"><select id="group" aria-label="Класс автомобиля"><option value="">Все классы</option></select>
+<select id="sort" aria-label="Сортировка"><option value="popular">По названию</option><option value="low">Сначала дешевле</option><option value="high">Сначала дороже</option></select>
+<label><input id="selling" type="checkbox"> В продаже</label></div>
+<div class="line sub"><h2>Каталог <span id="amount"></span></h2><button id="clear" class="textlink">Сбросить фильтры</button></div>
+<div class="fleet" id="fleet"></div><p id="empty" class="note" hidden>Под эти условия машины не нашлись. Попробуй другой запрос.</p>
+<p class="note" id="pricing"></p>
+</main>
+<footer class="shell"><a href="/">← На главную</a><span>Malta Land <i>✠</i> Minecraft City RP</span><a href="/commands.html">Команды</a></footer>
+</body></html>

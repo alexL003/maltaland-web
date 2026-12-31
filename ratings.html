@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#160f13"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://map.maltaland.online:28015; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Зал славы — Malta Land</title><meta name="description" content="Рейтинги игроков Malta Land по времени в городе, победам в Steel Ball Run, PvP, охоте, рыбалке и путешествиям."><link rel="canonical" href="https://maltaland.online/ratings.html">
+<link rel="icon" href="/malta-192.png"><link rel="preload" href="/CormorantGaramond_700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/ml-civic.3112.css?v=e20142d65f"><script src="/ml-civic.3112.js?v=742ffafe73" defer></script>
+</head><body data-page="ratings">
+<header><div class="shell mast"><a class="brand" href="/"><img src="/malta-192.png" width="48" height="48" alt=""> Malta Land</a><nav aria-label="Разделы сайта"><a href="/passport.html">Паспорт</a><a href="/ratings.html" aria-current="page">Зал славы</a><a href="/cars.html">Автосалон</a><a href="/map.html">Карта</a><a href="/guide.html">Справочник</a></nav></div></header>
+<main class="shell"><noscript>Для просмотра включи JavaScript в браузере.</noscript>
+<div class="line intro"><div><div class="kicker">Городской Survival</div><h1>Зал славы</h1></div>
+ <button id="reload" class="secondary">Обновить</button></div>
+<div class="switch" id="modes" role="group" aria-label="Категории рейтинга"></div>
+<div id="rankingInfo" class="explain"></div>
+<div id="podium" class="podium" hidden></div>
+<section class="table">
+ <div class="line"><h2 id="boardTitle">Рейтинг игроков</h2><input id="nickSearch" type="search" placeholder="Найти игрока" aria-label="Ник в топе" maxlength="24"></div>
+ <div id="boardState" class="note" role="status">Загружаем результаты…</div>
+ <table hidden id="results"><thead><tr><th>Место</th><th>Игрок</th><th id="metric">Результат</th></tr></thead><tbody id="rows"></tbody></table>
+</section><div class="line help"><p id="published"></p><a class="textlink" href="/passport.html">Мой паспорт →</a></div>
+<details><summary>Как попасть в Зал славы</summary><p id="rules">На странице видны до 50 лучших результатов в каждой категории. Учитываются положительные результаты городского Survival. При равном результате игроки делят место.</p>
+<p>Команда <code>/passport top on</code> включает участие, а <code>/passport top off</code> скрывает твои результаты. Баланс и данные паспорта здесь не публикуются.</p></details>
+</main>
+<footer class="shell"><a href="/">← На главную</a><span>Malta Land <i>✠</i> Minecraft City RP</span><a href="/commands.html">Команды</a></footer>
+</body></html>

@@ -56,7 +56,28 @@
 #stands .examples a:hover{color:white}
 @media(max-width:600px){#stands .atlasgate{padding:14px 10px 14px 0;gap:7px}#stands .atlasglyph{width:76px}#stands .atlasgate small{font-size:12px}#stands .atlasgate b{font-size:18px}}
 </style>
-</head>
+<style>
+@media(min-width:1181px) and (max-width:1640px){
+ header .bar{grid-template-columns:1fr auto;padding-inline:var(--pad)}
+ header #toggle{display:flex;width:38px;height:44px}
+ header nav#links{display:none;position:absolute;top:100%;left:0;right:0;background:#140e11fa;padding:14px var(--pad) 24px;border-bottom:1px solid var(--rim);font-size:1rem}
+ header.open nav#links{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+ header nav#links>*{height:48px;justify-content:start}
+}
+@media(min-width:1641px){header nav#links{font-size:.92rem;gap:1.04vw}header .side>a{display:none}}
+.quick{display:none}
+@media(min-width:941px) and (max-width:1640px){
+ header .bar{grid-template-columns:auto 1fr auto}
+ header .quick{display:flex;align-items:center;justify-content:center;gap:2.6vw;font-size:.95rem;font-weight:700}
+ header .quick a:hover{color:var(--gold)}
+ header .side>a{display:none}
+}
+@media(min-width:941px) and (max-width:1040px){header .quick{gap:1.55vw;font-size:.85rem}}
+.civicnav{display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,82px);padding:20px 10px;background:#201318;border-bottom:1px solid var(--rim);color:var(--gold);font-size:clamp(.81rem,2.7vw,1.08rem);font-weight:700}
+.civicnav a:hover{color:white}
+.civicnav i{font-style:normal;color:#e1b06a}
+@media(max-width:450px){.civicnav{gap:10px}.civicnav i{display:none}}
+</style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4c0-1.6 1.6-2.2 2.8-1.5l13 8c1.2.7 1.2 2.3 0 3l-13 8C6.5 22.2 5 21.6 5 20Z"/></symbol>
@@ -86,7 +107,7 @@
 <header>
 <div class="bar">
 <a class="brand" href="#home"><img src="malta-192.png" alt="" style="aspect-ratio:1">Malta Land</a>
-<nav id="links" aria-label="Основная навигация"><a href="/map.html">Карта</a><a href="/commands.html">Команды</a>
+<nav id="links" aria-label="Основная навигация"><a href="/passport.html">Паспорт</a><a href="/ratings.html">Зал славы</a><a href="/cars.html">Автосалон</a><a href="/map.html">Карта</a><a href="/commands.html">Команды</a>
 <a href="/guide.html">Справочник</a>
 <a href="/jobs.html">Профессии</a>
 <a href="#about">О сервере</a>
@@ -95,7 +116,7 @@
 <button data-gallery>Галерея</button>
 <a href="#faq">Вопросы</a>
 </nav>
-<div class="side">
+<div class="quick"><a href="/passport.html">Паспорт</a><a href="/ratings.html">Зал славы</a><a href="/cars.html">Автосалон</a><a href="/map.html">Карта</a></div><div class="side">
 <a href="https://t.me/Maltaimperium_bot" aria-label="Бот в Telegram" title="Telegram" target="_blank" rel="noopener"><svg><use href="#tg"/></svg></a>
 <a href="https://discord.gg/E2Y2Xzu32" aria-label="Discord" title="Discord" target="_blank" rel="noopener"><svg><use href="#dc"/></svg></a>
 <button class="guide" data-start><svg><use href="#book"/></svg>Как играть</button>
@@ -126,6 +147,7 @@
 <button class="full" data-gallery aria-label="На весь экран"><svg><use href="#expand"/></svg><span>На весь экран</span></button>
 </div>
 </section>
+<div class="civicnav"><a href="/passport.html">Личный кабинет</a><i aria-hidden="true">✠</i><a href="/ratings.html">Зал славы</a><i aria-hidden="true">✠</i><a href="/cars.html">Автосалон 3D</a></div>
 <div class="paths"><div><a href="/commands.html"><svg aria-hidden="true"><use href="#book"/></svg><span><b>Команды игрока</b><small>Поиск и примеры</small></span></a><a href="/jobs.html"><svg aria-hidden="true"><use href="#case"/></svg><span><b>Профессии</b><small>Задания и награды</small></span></a><a href="/guide.html#phone"><svg aria-hidden="true"><use href="#ico-phone"/></svg><span><b>Смартфон</b><small>Карта, банк и адреса</small></span></a><a href="/guide.html#rescue"><svg aria-hidden="true"><use href="#cross"/></svg><span><b>Служба 112</b><small>Вызовы и дежурства</small></span></a></div></div>
 <section class="content" id="about">
 <div class="eyebrow"><i></i>О сервере<i></i></div>
@@ -285,7 +307,7 @@
 </section>
 </main>
 <footer><div><a class="brand" href="#home"><img src="malta-192.png" alt="" style="aspect-ratio:1">Malta Land</a>
-<span>maltaland.online</span><a href="/guide.html">Справочник</a><a href="/map.html">Карта</a><a href="/commands.html">Команды</a><a href="/jobs.html">Профессии</a>
+<span>maltaland.online</span><a href="/guide.html">Справочник</a><a href="/passport.html">Паспорт</a><a href="/ratings.html">Зал славы</a><a href="/cars.html">Автосалон</a><a href="/map.html">Карта</a><a href="/commands.html">Команды</a><a href="/jobs.html">Профессии</a>
 <a href="https://t.me/Maltaimperium_bot" target="_blank" rel="noopener"><svg><use href="#tg"/></svg>Telegram</a>
 <a href="https://discord.gg/E2Y2Xzu32" target="_blank" rel="noopener"><svg><use href="#dc"/></svg>Discord</a>
 </div><small>Независимый проект. Не связан с Mojang Studios или Microsoft.</small></footer>

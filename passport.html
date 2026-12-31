@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#160f13"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://map.maltaland.online:28015; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex,nofollow"><title>Имперский паспорт — Malta Land</title><meta name="description" content="Личный кабинет гражданина Malta Land. Вход по одноразовому коду из городского Survival."><link rel="canonical" href="https://maltaland.online/passport.html">
+<link rel="icon" href="/malta-192.png"><link rel="preload" href="/CormorantGaramond_700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/ml-civic.3112.css?v=e20142d65f"><script src="/ml-view.3112.js?v=a23d999839" defer></script><script src="/ml-civic.3112.js?v=742ffafe73" defer></script>
+</head><body data-page="passport">
+<header><div class="shell mast"><a class="brand" href="/"><img src="/malta-192.png" width="48" height="48" alt=""> Malta Land</a><nav aria-label="Разделы сайта"><a href="/passport.html" aria-current="page">Паспорт</a><a href="/ratings.html">Зал славы</a><a href="/cars.html">Автосалон</a><a href="/map.html">Карта</a><a href="/guide.html">Справочник</a></nav></div></header>
+<main class="shell"><noscript>Для просмотра включи JavaScript в браузере.</noscript>
+<div id="entry" class="entry">
+ <div class="book" aria-label="Обложка игрового паспорта Мальтийской империи">
+  <div class="cover"><i class="corn tl"></i><i class="corn tr"></i><i class="corn bl"></i><i class="corn br"></i><div>Мальтийская<br>империя</div><div class="crest"><img src="/malta-192.png" width="48" height="48" alt=""></div>
+  <div class="covername">Паспорт<small>Malta Land</small></div></div>
+ </div>
+ <div class="auth">
+  <div class="kicker">Имперская канцелярия</div><h1>Личный кабинет</h1>
+  <p>Открой свой игровой паспорт, чтобы посмотреть баланс, профессии, жильё и достижения.</p>
+  <ol><li>Зайди в городской <strong>Survival</strong> и введи команду
+   <button class="copy" data-copy="/passport" type="button"><code>/passport</code><span>Скопировать</span></button></li>
+   <li>Нажми «Скопировать код» в чате Minecraft. Вставь его сюда в течение двух минут.</li></ol>
+  <form id="enter" autocomplete="off"><label for="code">Одноразовый код</label>
+   <div class="fields"><input id="code" type="password" maxlength="32" autocomplete="off" placeholder="Код из игры" required aria-describedby="passportStatus">
+   <button class="primary" id="login" type="submit">Войти</button></div>
+  </form>
+  <p id="passportStatus" role="status" class="note">Пароль от сервера здесь не нужен. Никому не передавай код.</p>
+  <button type="button" class="textlink" id="sample">Посмотреть образец паспорта →</button>
+ </div>
+</div>
+<section id="private" hidden>
+ <div class="line"><div class="kicker" id="mode">Личный кабинет</div><button id="leave" class="secondary">Выйти</button></div>
+ <div class="spread">
+  <section class="leaf leftleaf"><i class="corn tl"></i><i class="corn tr"></i><i class="corn bl"></i><i class="corn br"></i><div class="registryTitle"><img src="/malta-192.png" width="48" height="48" alt=""><div>Мальтийская империя<small>Удостоверение гражданина</small></div></div>
+   <div class="identity"><div class="portrait"><canvas id="skin" tabindex="0" aria-label="Вращать скин стрелками"></canvas><div id="fallback"><img src="/malta-192.png" width="48" height="48" alt=""><small>Скин недоступен</small></div></div>
+   <dl><dt>Игровое имя</dt><dd id="nick"></dd><dt>Первый вход в город</dt><dd id="first"></dd><dt>Ранг</dt><dd id="rank"></dd><dt>Номер документа</dt><dd id="serial"></dd></dl></div>
+   <div class="stamp">✠<small>Malta Land</small></div><div class="paperfoot">Городской Survival <span>01</span></div>
+  </section>
+  <section class="leaf rightleaf"><i class="corn tl"></i><i class="corn tr"></i><i class="corn bl"></i><i class="corn br"></i><h2>Сведения о гражданине</h2>
+   <dl><dt>Личный счёт</dt><dd id="balance"></dd><dt>Профессии</dt><dd id="jobs"></dd><dt>Аренда жилья</dt><dd id="homes"></dd><dt>Стенд JoJo</dt><dd id="stand"></dd></dl>
+   <div class="paperfoot">Игровой документ <span>02</span></div>
+  </section>
+ </div>
+ <div class="profileStats" id="stats"></div><p id="expiry" class="note"></p>
+</section></main>
+<footer class="shell"><a href="/">← На главную</a><span>Malta Land <i>✠</i> Minecraft City RP</span><a href="/commands.html">Команды</a></footer>
+</body></html>
