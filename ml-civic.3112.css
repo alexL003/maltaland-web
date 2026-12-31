@@ -133,7 +133,7 @@ details{padding:18px 22px}details p{margin:10px 0 0}
 .fleet button{display:flex;flex-direction:column;text-align:left;border-radius:12px;border:1px solid var(--line);padding:14px 17px 18px;background:linear-gradient(#3c2c32,#20171b 68%);gap:5px}
 .fleet button[aria-pressed=true],.fleet button:hover{border-color:var(--gold);background:linear-gradient(#613441,#29191d)}
 .fleet b{line-height:1.34}.fleet span{color:var(--gold);font-size:.93rem;margin-top:auto}.fleet small{color:var(--muted)}
-.fleet i{display:block;width:100%;aspect-ratio:200/112;background:url('/ml-fleet.3112.webp') no-repeat;background-size:600% 900%}
+.fleet i{display:block;width:100%;aspect-ratio:200/112;background:url('/ml-fleet.3112.webp?v=a542666a54') no-repeat;background-size:600% 900%}
 #pricing{margin-top:20px}
 @media(max-width:940px){
  .entry{gap:34px}.auth h1{font-size:2.6rem}
@@ -174,3 +174,12 @@ details{padding:18px 22px}details p{margin:10px 0 0}
 }
 @media(prefers-reduced-motion:no-preference){.fleet button{transition:background .2s,border-color .2s}}
 @media print{body[data-page=passport] #private{display:none!important}}
+
+#origin{display:inline-block;font-size:.86rem;color:var(--gold);margin-top:7px;border-bottom:1px dotted var(--line);overflow-wrap:anywhere}
+#origin:hover{border-bottom-color:currentColor}
+#features>div:nth-child(-n+2) dd{color:var(--gold)}
+#features dd{font-variant-numeric:tabular-nums}
+#speedGuide{margin-top:12px;padding:13px 20px}
+#speedGuide summary{font-size:.92rem;color:var(--gold)}
+#speedGuide p{font-size:.88rem}
+@media(max-width:500px){#features dd{font-size:1rem}.fleet small{line-height:1.55}.fleet button{min-width:0;overflow-wrap:anywhere}}

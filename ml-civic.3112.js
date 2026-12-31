@@ -145,20 +145,24 @@
   let cars=[],selected=null,visible=[],request=0,abort,live=false;
   const scene=MaltaViewer($('car')),modelCache=new Map();
   const ui=$('modelState');
-  const label=v=>v.price!=null?money(v.price):v.estimate!=null?'≈ '+money(v.estimate):'Служебная';
+  const label=v=>v.price!=null?money(v.price):'Продажа приостановлена';
+  const ticks=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:3,minimumFractionDigits:2});
   function spec(){
    const v=selected;
    text('carName',v.name);text('kind',v.group);text('label','3D · '+String(v.i+1).padStart(2,'0')+' / '+cars.length);
    text('price',label(v));
-   text('offer',v.price!=null?(live?'Цена в игровом магазине':'Цена по последней сверке'):v.estimate!=null?'Ориентировочная цена · не в продаже':'Не продаётся');
+   text('offer',v.price!=null?(live?'Цена в игровом магазине':'Цена по последней сверке'):'');
+   const ref=$('origin');ref.textContent=v.trim+' ↗';ref.href=v.reference;
+   ref.title='Характеристики прототипа · '+new URL(v.reference).hostname;
    $('features').replaceChildren();
-   for(const [k,n] of [['Мест с водителем',v.seats||'—'],['Объём бака',num(v.fuel)],['Прочность',num(v.health)],['Скорость, блок/тик',num(v.speed)]]){
+   for(const [k,n] of [['Макс. скорость',v.kmh+' км/ч'],['В игре',ticks(v.speed)+' бл./тик'],['Мест с водителем',v.seats||'—'],['Объём бака',num(v.fuel)],['Прочность',num(v.health)],['За секунду',num(v.speed*20)+' бл.']]){
     const wrap=el('div');wrap.append(el('dt',k),el('dd',n));$('features').append(wrap)
    }
+   text('fuelInfo','На АИ-92 — '+v.kmh+' км/ч, на АИ-95 — '+num(v.kmh*1.05)+' км/ч, на АИ-98 — '+num(v.kmh*1.1)+' км/ч.');
    $('buy').hidden=v.price==null;text('buy','Скопировать '+v.shop);
-   text('buyHint',v.price!=null?'Введи команду на Survival, выбери модель и проверь цену перед покупкой. Списание лир происходит в игре.':v.estimate!=null?'Модель доступна для осмотра. Цену для покупки в игре ещё не установили.':'Техника городской пожарной службы.');
+   text('buyHint',v.price!=null?'Введи команду на Survival и выбери модель. Оплата в игре.':'Сейчас эту модель можно только осмотреть.');
    text('inventory',cars.length+' модели · '+cars.filter(x=>x.price!=null).length+' в продаже');
-   text('pricing',(live?'Цены получены из Vehicles на Survival.':'Показаны цены из конфигурации Survival от 31.12.2026. Сверь цену в игре.')+' Все цены указаны в лирах.'+(cars.some(c=>c.price==null&&c.estimate!=null)?' Знак ≈ означает предложенную цену для машины вне продажи.':''))
+   text('pricing',(live?'Цены получены из Vehicles на Survival.':'Показаны цены из конфигурации Survival от 31.12.2026. Сверь цену в игре.')+' Все цены указаны в лирах.')
   }
   async function choose(v,scroll=false){
    if(!v)return;
@@ -187,14 +191,14 @@
   }
   function filter(){
    const q=$('carSearch').value.toLowerCase().trim(),group=$('group').value,mode=$('sort').value;
-   visible=cars.filter(c=>(!group||group===c.group)&&(!$('selling').checked||c.price!=null)&&(c.name+' '+c.id.replaceAll('_',' ')).toLowerCase().includes(q));
-   const monetary=c=>c.price??c.estimate;
-   visible.sort((a,b)=>mode==='popular'?a.name.localeCompare(b.name,'ru'):monetary(a)==null?1:monetary(b)==null?-1:(monetary(a)-monetary(b))*(mode==='low'?1:-1));
+   visible=cars.filter(c=>(!group||group===c.group)&&(!$('selling').checked||c.price!=null)&&(c.name+' '+c.trim+' '+c.id.replaceAll('_',' ')).toLowerCase().includes(q));
+   const monetary=c=>c.price;
+   visible.sort((a,b)=>mode==='fast'?b.kmh-a.kmh||a.name.localeCompare(b.name,'ru'):mode==='popular'?a.name.localeCompare(b.name,'ru'):monetary(a)==null?1:monetary(b)==null?-1:(monetary(a)-monetary(b))*(mode==='low'?1:-1));
    $('fleet').replaceChildren();
    for(const v of visible){
     let b=el('button'),pic=el('i');b.value=v.id;b.setAttribute('aria-pressed',String(selected===v));pic.setAttribute('aria-hidden','true');
     pic.style.backgroundPosition=((v.i%6)*20)+'% '+(Math.floor(v.i/6)*12.5)+'%';
-    b.append(pic,el('b',v.name),el('span',label(v)),el('small',v.price!=null?v.group:v.estimate!=null?'Оценка · не продаётся':'Спецтехника'));
+    b.append(pic,el('b',v.name),el('span',label(v)),el('small',v.group+' · '+v.kmh+' км/ч'));
     b.onclick=()=>choose(v,true);$('fleet').append(b)
    }
    $('empty').hidden=!!visible.length;text('amount',visible.length+' из '+cars.length);
@@ -207,7 +211,7 @@
   $('carSearch').oninput=filter;for(const f of ['group','sort','selling'])$(f).onchange=filter;
   $('clear').onclick=()=>{$('carSearch').value=$('group').value='';$('selling').checked=false;$('sort').value='popular';filter()};
   const fromLink=()=>cars.find(v=>v.id===location.hash.slice(1).toUpperCase())||cars.find(v=>v.id==='PHANTOM_VIII_IMPERIAL');
-  window.addEventListener('hashchange',()=>choose(fromLink()));
+  window.addEventListener('hashchange',()=>{if(cars.length)choose(fromLink())});
   async function prices(){
    try{
     const feed=await get(api+'cars');if(!feed?.prices||!Object.keys(feed.prices).length)return;
@@ -218,7 +222,7 @@
    }catch{if(live){live=false;text('pricing','Связь с Survival прервана. Отображаются последние полученные цены, проверь их в игре.')}}
   }
   try{
-   cars=await get('/ml-cars.3112.json',{},15000);
+   cars=(await get('/ml-cars.3112.json?v=4dcb1eb6de',{},15000)).filter(c=>c.shop&&c.price!=null&&c.kmh>0&&c.speed>0&&/^https:\/\//.test(c.reference));
    cars.forEach((v,i)=>{v.i=i});
    for(const group of new Set(cars.map(c=>c.group)))$('group').append(el('option',group));
    choose(fromLink());filter();prices();setInterval(()=>{if(!document.hidden)prices()},120000)

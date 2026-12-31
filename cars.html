@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://map.maltaland.online:28015; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Имперский автосалон — Malta Land</title><meta name="description" content="Машины Malta Land в 3D. Вращай автомобили и гоночные болиды, сравнивай цены в лирах и выбирай транспорт для города."><link rel="canonical" href="https://maltaland.online/cars.html">
 <link rel="icon" href="/malta-192.png"><link rel="preload" href="/CormorantGaramond_700Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/ml-civic.3112.css?v=e20142d65f"><script src="/ml-view.3112.js?v=a23d999839" defer></script><script src="/ml-civic.3112.js?v=742ffafe73" defer></script>
+<link rel="stylesheet" href="/ml-civic.3112.css?v=3e0cd6f3df"><script src="/ml-view.3112.js?v=a23d999839" defer></script><script src="/ml-civic.3112.js?v=d55fcffec8" defer></script>
 </head><body data-page="cars">
 <header><div class="shell mast"><a class="brand" href="/"><img src="/malta-192.png" width="48" height="48" alt=""> Malta Land</a><nav aria-label="Разделы сайта"><a href="/passport.html">Паспорт</a><a href="/ratings.html">Зал славы</a><a href="/cars.html" aria-current="page">Автосалон</a><a href="/map.html">Карта</a><a href="/guide.html">Справочник</a></nav></div></header>
 <main class="shell"><noscript>Для просмотра включи JavaScript в браузере.</noscript>
@@ -18,12 +18,15 @@
  </div>
  <section class="spec"><div id="kind" class="kicker"></div>
   <h2 id="carName">Автомобиль</h2>
-  <div id="price"></div><div id="offer" class="note"></div>
+  <a id="origin" target="_blank" rel="noopener noreferrer"></a><div id="price"></div><div id="offer" class="note"></div>
   <dl id="features"></dl><button class="primary" id="buy" hidden></button><p class="note" id="buyHint"></p>
  </section>
 </div>
+<details id="speedGuide"><summary>Как скорость зависит от бензина и TPS</summary>
+<p id="fuelInfo"></p><p>В карточке указана базовая максимальная скорость на АИ-92. При 20 TPS один блок соответствует метру, поэтому скорость в км/ч делим на 72 и получаем блоки за тик. Для машин без указанной комплектации выбрана версия по ссылке под названием. Для багги и болидов взяты аналоги.</p>
+<p>Значения рассчитаны для прямого участка вдоль оси X или Z. Vehicles ограничивает скорость по каждой оси отдельно, поэтому на диагоналях машина может ехать быстрее. На разгон и фактическую скорость также влияют рельеф, смесь бензина и частота тиков.</p></details>
 <div id="filters"><input type="search" id="carSearch" maxlength="64" placeholder="Поиск по марке и модели" aria-label="Марка или модель"><select id="group" aria-label="Класс автомобиля"><option value="">Все классы</option></select>
-<select id="sort" aria-label="Сортировка"><option value="popular">По названию</option><option value="low">Сначала дешевле</option><option value="high">Сначала дороже</option></select>
+<select id="sort" aria-label="Сортировка"><option value="popular">По названию</option><option value="fast">Сначала быстрые</option><option value="low">Сначала дешевле</option><option value="high">Сначала дороже</option></select>
 <label><input id="selling" type="checkbox"> В продаже</label></div>
 <div class="line sub"><h2>Каталог <span id="amount"></span></h2><button id="clear" class="textlink">Сбросить фильтры</button></div>
 <div class="fleet" id="fleet"></div><p id="empty" class="note" hidden>Под эти условия машины не нашлись. Попробуй другой запрос.</p>
