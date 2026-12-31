@@ -143,6 +143,18 @@
  }
  async function cars(){
   let cars=[],selected=null,visible=[],request=0,abort,live=false;
+  // A cached copy of the page may predate the reference link, fuel panel and speed sort.
+  const legacyPage=!$('origin');
+  if(legacyPage){
+   const ref=el('a');ref.id='origin';ref.target='_blank';ref.rel='noopener noreferrer';
+   $('price').before(ref)
+  }
+  if(!$('fuelInfo')){
+   const guide=el('details'),fuel=el('p');fuel.id='fuelInfo';guide.id='speedGuide';
+   guide.append(el('summary','Как скорость зависит от бензина и TPS'),fuel,el('p','Базовая скорость в км/ч делится на 72. Расчёт дан для движения вдоль оси при 20 TPS и одном метре на блок. На диагонали и с другим топливом скорость может отличаться.'));
+   $('filters').before(guide)
+  }
+  if(![...$('sort').options].some(o=>o.value==='fast'))$('sort').append(new Option('Сначала быстрые','fast'));
   const scene=MaltaViewer($('car')),modelCache=new Map();
   const ui=$('modelState');
   const label=v=>v.price!=null?money(v.price):'Продажа приостановлена';
@@ -197,6 +209,7 @@
    $('fleet').replaceChildren();
    for(const v of visible){
     let b=el('button'),pic=el('i');b.value=v.id;b.setAttribute('aria-pressed',String(selected===v));pic.setAttribute('aria-hidden','true');
+    if(legacyPage)pic.style.backgroundImage="url('/ml-fleet.3112.webp?v=a542666a54')";
     pic.style.backgroundPosition=((v.i%6)*20)+'% '+(Math.floor(v.i/6)*12.5)+'%';
     b.append(pic,el('b',v.name),el('span',label(v)),el('small',v.group+' · '+v.kmh+' км/ч'));
     b.onclick=()=>choose(v,true);$('fleet').append(b)
