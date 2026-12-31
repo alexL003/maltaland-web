@@ -4,19 +4,20 @@
 <meta name="theme-color" content="#160f13"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://map.maltaland.online:28015; img-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Агентство недвижимости — аренда домов в Malta Land</title>
-<meta name="description" content="Выбери дом на плане Валлетты или Привокзального квартала в Malta Land. Узнай координаты таблички, размер участка и стоимость аренды в лирах.">
+<meta name="description" content="Выбери дом на плане Валлетты или Привокзального квартала в Malta Land. Проверь занятость, сравни площадь домов и цены на аренду за 5–30 суток.">
 <link rel="canonical" href="https://maltaland.online/rent.html"><link rel="icon" href="/malta-192.png">
 <link rel="preload" href="/CormorantGaramond_700Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/ml-civic.3112.css?v=3e0cd6f3df">
-<link rel="stylesheet" href="/ml-rent.css?v=cc7d987d73">
+<link rel="stylesheet" href="/ml-rent-v2.css?v=299a30735b">
 <script src="/ml-rent-addresses.js?v=09a69f5df9" defer></script>
-<script src="/ml-rent.js?v=2c122baf18" defer></script></head>
+<script src="/ml-rent-v2.js?v=8f9d11b0ba" defer></script></head>
 <body data-page="rent">
 <header><div class="shell mast"><a class="brand" href="/"><img src="/malta-192.png" width="48" height="48" alt="">Malta Land</a><nav aria-label="Разделы сайта"><a href="/passport.html">Паспорт</a><a href="/ratings.html">Зал славы</a><a href="/cars.html">Автосалон</a><a href="/rent.html" aria-current="page">Жильё</a><a href="/map.html">Карта</a><a href="/guide.html">Справочник</a></nav></div></header>
 <main class="shell">
 <div class="line intro"><div><div class="kicker">Survival &nbsp; / &nbsp; Аренда жилья</div><h1>Агентство недвижимости</h1></div><a class="textlink" href="#how">Как снять дом ↓</a></div>
 <noscript>Для интерактивного плана включи JavaScript. В Валлетте 93 дома, в Привокзальном квартале ещё 56. Условия и занятость проверь в игре на табличке у дома.</noscript>
 <section id="finder" aria-label="Подбор дома" hidden>
+<div class="line avail"><span id="summary" role="status">Запрашиваем занятость домов…</span><a href="#catalog">Каталог и фильтры ↓</a></div>
 <div class="districts" role="group" aria-label="Районы">
 <button id="valletta" aria-pressed="true">Валлетта <b>93</b></button>
 <button id="station" aria-pressed="false">Привокзальный <b>56</b></button>
@@ -34,30 +35,33 @@
 </div>
 <article class="deed" id="deed" aria-labelledby="name">
 <div class="ribbon"><span id="districtName"></span><button id="save" aria-pressed="false" title="В избранное" aria-label="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4q0-2 2-2h10q2 0 2 2v17l-7-5-7 5z"/></svg></button></div>
-<div aria-live="polite" aria-atomic="true"><h2 id="name"></h2><p id="address"></p></div>
+<div aria-live="polite" aria-atomic="true"><h2 id="name"></h2><p id="address"></p><span id="availability">Проверяем…</span></div>
 <dl class="facts">
-<div><dt>Размер участка</dt><dd id="size"></dd></div>
+<div><dt>Площадь дома</dt><dd id="floor"></dd></div>
+<div><dt>Участок</dt><dd id="size"></dd></div>
 <div><dt>Табличка</dt><dd id="side"></dd></div>
 </dl>
 <button id="xyz" title="Скопировать координаты таблички"><span id="point"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg></button>
 <div class="cost"><label for="days">Срок аренды<select id="days"><option value="5">5 суток</option><option value="10">10 суток</option><option value="15">15 суток</option><option value="20">20 суток</option><option value="25">25 суток</option><option value="30">30 суток</option></select></label>
-<div>Стоимость<output id="sum" for="days">500 лир</output></div></div>
-<p class="terms" id="terms">Расчёт по тарифу 500 лир за 5 суток. Занятость и цену проверь на табличке в игре.</p>
+<div>Стоимость<output id="sum" for="days">—</output></div></div>
+<p class="terms" id="terms">Стоимость уточняется на табличке в игре.</p>
 <div class="actions"><a class="primary" id="go" href="/map.html">На карте города <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" id="share" aria-label="Скопировать ссылку на дом" title="Скопировать ссылку на дом"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m2 5a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg></button></div>
 </article></div>
-<div class="line sectionhead"><h2>Каталог домов</h2><span class="note" role="status" id="matches"></span></div>
+<details id="rateInfo"><summary>Как рассчитывается аренда</summary><p>Первые 654 квадратных блока стоят 500 лир за 5 суток. Каждый дополнительный квадратный блок добавляет 1 лиру за тот же срок. Площадь суммируется по этажам в зоне обустройства с высотой от двух блоков. Высота потолков и размеры двора цену не увеличивают.</p><p>Занятость обновляется с Survival. «Нет данных» означает, что состояние дома пока нельзя подтвердить. Перед оплатой проверь условия в Lands.</p></details>
+<div class="line sectionhead" id="catalog"><h2>Каталог домов</h2><span class="note" role="status" id="matches"></span></div>
 <div class="filters" role="search" aria-label="Поиск по обоим районам">
 <input id="query" type="search" maxlength="60" aria-label="Адрес или номер дома в обоих районах" placeholder="Улица или номер дома, например P-12" autocomplete="off">
 <select id="street" aria-label="Район, квартал или улица"><option value="">Все районы</option><optgroup label="Валлетта"><option value="v">Вся Валлетта</option><option value="A">Квартал A</option><option value="B">Квартал B</option><option value="C">Квартал C</option><option value="D">Квартал D</option><option value="E">Квартал E</option></optgroup><optgroup label="Привокзальный"><option value="s">Весь Привокзальный</option><option>Театральная</option><option>Олимпийская</option><option>Южная</option></optgroup></select>
-<select id="sort" aria-label="Сортировка"><option value="id">По адресу</option><option value="big">Сначала крупные участки</option><option value="small">Сначала компактные</option></select>
+<select id="sort" aria-label="Сортировка"><option value="id">По адресу</option><option value="cheap">Сначала дешевле</option><option value="expensive">Сначала дороже</option><option value="big">Сначала просторные</option><option value="small">Сначала компактные</option></select>
 <button class="secondary" id="saved" aria-pressed="false">Избранное <b id="savedCount">0</b></button>
 </div>
+<div class="filterline"><label for="vacancy">Занятость домов</label><select id="vacancy"><option value="">Все дома</option><option value="free">Только свободные</option><option value="occupied">Только занятые</option><option value="unknown">Нет данных</option></select></div>
 <div id="list"></div>
 <div id="empty" hidden><p id="noResult"></p><button class="textlink" id="reset">Показать все дома</button></div>
 <div id="pages"><button id="prev" class="secondary" aria-label="Предыдущая страница">←</button><span id="page"></span><button id="next" class="secondary" aria-label="Следующая страница">→</button></div>
 </section>
 <section id="how"><h2>Как снять дом</h2>
-<ol><li><b>Найди адрес</b>Выбери дом на плане и открой карту города. Золотая отметка указывает на табличку аренды. Координаты можно скопировать в карточке.</li>
+<ol><li><b>Найди адрес</b>В каталоге выбери «Только свободные». Открой подходящий дом на карте города. Золотая отметка указывает на табличку аренды. Координаты можно скопировать в карточке.</li>
 <li><b>Проверь табличку</b>Зайди на Survival и подойди к дому. Нажми на табличку Lands и проверь, свободен ли дом. Сверь цену и срок перед оплатой в игре.</li>
 <li><b>Обустраивай интерьер</b>Меняй только разрешённую часть интерьера. Сохрани фасад и двор. Продлевай аренду по 5 суток, всего до 30 суток.</li></ol></section>
 </main>
