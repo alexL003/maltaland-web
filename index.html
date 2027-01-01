@@ -83,7 +83,7 @@
 @media(max-width:850px){.civicnav{display:grid;grid-template-columns:1fr 1fr;gap:14px 5px;text-align:center}.civicnav i{display:none}}
 @media(min-width:941px) and (max-width:1180px){header .bar{grid-template-columns:auto 1fr auto}header .quick{gap:1.55vw}}
 @media(min-width:1641px) and (max-width:1800px){header nav#links{gap:.89vw;font-size:.88rem}}
-</style></head>
+</style><style>@media(min-width:941px) and (max-width:1220px){header .quick{gap:1.28vw;font-size:.81rem}}@media(min-width:1641px) and (max-width:1800px){header nav#links{gap:.7vw;font-size:.84rem}}</style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4c0-1.6 1.6-2.2 2.8-1.5l13 8c1.2.7 1.2 2.3 0 3l-13 8C6.5 22.2 5 21.6 5 20Z"/></symbol>
@@ -113,7 +113,7 @@
 <header>
 <div class="bar">
 <a class="brand" href="#home"><img src="malta-192.png" alt="" style="aspect-ratio:1">Malta Land</a>
-<nav id="links" aria-label="Основная навигация"><a href="/passport.html">Паспорт</a><a href="/ratings.html">Зал славы</a><a href="/cars.html">Автосалон</a><a href="/rent.html">Жильё</a><a href="/map.html">Карта</a><a href="/commands.html">Команды</a>
+<nav id="links" aria-label="Основная навигация"><a href="/passport.html">Паспорт</a><a href="/ratings.html">Зал славы</a><a href="/cars.html">Автосалон</a><a href="/rent.html">Жильё</a><a href="/map.html">Карта</a><a href="/transport.html">Транспорт</a><a href="/commands.html">Команды</a>
 <a href="/guide.html">Справочник</a>
 <a href="/jobs.html">Профессии</a>
 <a href="#about">О сервере</a>
@@ -122,7 +122,7 @@
 <button data-gallery>Галерея</button>
 <a href="#faq">Вопросы</a>
 </nav>
-<div class="quick"><a href="/passport.html">Паспорт</a><a href="/ratings.html">Зал славы</a><a href="/cars.html">Автосалон</a><a href="/rent.html">Жильё</a><a href="/map.html">Карта</a></div><div class="side">
+<div class="quick"><a href="/passport.html">Паспорт</a><a href="/ratings.html">Зал славы</a><a href="/cars.html">Автосалон</a><a href="/rent.html">Жильё</a><a href="/map.html">Карта</a><a href="/transport.html">Транспорт</a></div><div class="side">
 <a href="https://t.me/Maltaimperium_bot" aria-label="Бот в Telegram" title="Telegram" target="_blank" rel="noopener"><svg><use href="#tg"/></svg></a>
 <a href="https://discord.gg/E2Y2Xzu32" aria-label="Discord" title="Discord" target="_blank" rel="noopener"><svg><use href="#dc"/></svg></a>
 <button class="guide" data-start><svg><use href="#book"/></svg>Как играть</button>
@@ -168,6 +168,12 @@
 <p>От работы станции зависит городское освещение. На смене ты следишь за мощностью реактора, давлением и охлаждением. Если параметры меняются, на пульте видно, какой узел требует внимания.</p>
 <p>Узнай название станции через <b>/nuclear list</b> и попроси у администрации допуск. Чтобы потренироваться, введи <b>/nuclear training ID startup</b>, заменив ID названием станции. В личном тренажёре можно ошибаться без последствий для города и без расхода ресурсов.</p>
 <div class="commands" data-commands="/nuclear list|/nuclear book"></div><a class="inline" href="/guide.html#plant">Профессии и обучение на АЭС</a></details>
+<details name="stories" data-photo="4" id="transport"><summary>Автобусы, метро и паромы</summary>
+<p><a href="/transport.html#bus"><b>Городские автобусы</b></a> ходят каждые четыре минуты. Встань у голограммы, введи <b>/bus</b> и выбери номер. Поездка стоит 25 лир. Для выхода на следующей остановке введи <b>/bus stop</b>.</p>
+<p><a href="/transport.html#01"><b>Экскурсия № 01</b></a> отправляется по запросу. Введи <b>/bus tour</b> и выбери этаж. За 25 лир можно проехать все 14 остановок и прочитать в чате рассказы о городе.</p>
+<p><a href="/transport.html#metro"><b>Метро</b></a> связывает спавн, Зал народов, Зимний дворец, порт и жилые районы. В павильоне открой <b>/метро</b>, спустись на платформу и выбери кресло. Билет стоит 50 лир. В первые 10 минут пересадки между линиями метро бесплатны.</p>
+<p><a href="/transport.html#ferry"><b>Паром к островам</b></a> и <a href="/transport.html#coast"><b>береговая экскурсия</b></a> бесплатны. У пристани введи <b>/ferry</b>. Большая прогулка начинается в Слиме и проходит мимо пассажирского порта.</p>
+<p><a href="/transport.html"><b>Карта маршрутов и расписание →</b></a></p></details>
 <details name="stories" data-photo="4"><summary>Городские события</summary>
 <p>Если в городе погас свет, открой <b>/mevents</b> и найди координаты подстанций. Вместе с другими игроками включи счётчики 01 и 02, затем 03. Для этого присядь у нужной станции или нажми на её значок в радиусе трёх блоков.</p>
 <p>Во время расследования дела о человеке без имени ищи три записки. Чтобы подобрать листок, присядь рядом с ним. Журнал сохранит собранные улики.</p>
@@ -187,6 +193,7 @@
 <section id="stands" class="content" aria-labelledby="stands-title">
 <div class="eyebrow"><i></i>Мир JoJo<i></i></div>
 <h2 id="stands-title">Стенды из «ДжоДжо»</h2>
+<p class="stand-lead"><a href="/map.html#place=26">Портал в мир выживания JoJo ↗</a> После /spawn иди налево до X 1155, затем направо до Z −654. На высоте Y 75 войди в портал на MaltaSurv за дисками стендов.</p>
 <p class="stand-lead">Представь, что твоя сила воли обрела форму и встала рядом с тобой. В манге Хирохико Араки «Невероятные приключения ДжоДжо» (JoJo’s Bizarre Adventure) и её аниме-адаптации такое воплощение жизненной энергии называют <strong>стендом</strong>.</p>
 <p class="stand-lead">У каждого стенда свой облик и особый дар. На Malta Land ты сам управляешь его приёмами. В одной и той же схватке один игрок может остановить время, другой — вылечить раненого союзника.</p>
 <a class="atlasgate" href="/jojo.html"><i class="atlasglyph" aria-hidden="true"></i><span><strong>Атлас JoJo в 3D</strong><small>Вращай модели стендов и предметов. Узнай, где их найти.</small></span><b aria-hidden="true">→</b></a>
@@ -313,7 +320,7 @@
 </section>
 </main>
 <footer><div><a class="brand" href="#home"><img src="malta-192.png" alt="" style="aspect-ratio:1">Malta Land</a>
-<span>maltaland.online</span><a href="/guide.html">Справочник</a><a href="/passport.html">Паспорт</a><a href="/ratings.html">Зал славы</a><a href="/cars.html">Автосалон</a><a href="/rent.html">Жильё</a><a href="/map.html">Карта</a><a href="/commands.html">Команды</a><a href="/jobs.html">Профессии</a>
+<span>maltaland.online</span><a href="/guide.html">Справочник</a><a href="/passport.html">Паспорт</a><a href="/ratings.html">Зал славы</a><a href="/cars.html">Автосалон</a><a href="/rent.html">Жильё</a><a href="/map.html">Карта</a><a href="/transport.html">Транспорт</a><a href="/commands.html">Команды</a><a href="/jobs.html">Профессии</a>
 <a href="https://t.me/Maltaimperium_bot" target="_blank" rel="noopener"><svg><use href="#tg"/></svg>Telegram</a>
 <a href="https://discord.gg/E2Y2Xzu32" target="_blank" rel="noopener"><svg><use href="#dc"/></svg>Discord</a>
 </div><small>Независимый проект. Не связан с Mojang Studios или Microsoft.</small></footer>
