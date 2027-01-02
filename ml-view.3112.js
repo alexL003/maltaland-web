@@ -66,6 +66,31 @@
    if(left>right||top>bot)return;
    const is=yy/det,js=-yx/det,it=-xy/det,jt=xx/det;
    const light=clamp(.72+.27*n[1]+.20*nz-.16*(n[0]*cy+n[2]*sy)+.08*a[1]/dim[1],.48,1.20);
+   if(!portrait&&!t.blend){
+    const rgba=t.data,twidth=t.w,mx=twidth-1,my=t.h-1;
+    const zi=xz*is+yz*it;
+    for(let y=top;y<=bot;y++){
+     const i0=(left-x0)*is+(y-y0)*js,j0=(left-x0)*it+(y-y0)*jt;
+     let lo=0,hi=right-left;
+     if(is>0){lo=Math.max(lo,(-.00001-i0)/is);hi=Math.min(hi,(1.00001-i0)/is)}
+     else if(is<0){lo=Math.max(lo,(1.00001-i0)/is);hi=Math.min(hi,(-.00001-i0)/is)}
+     else if(i0<-.00001||i0>1.00001)continue;
+     if(it>0){lo=Math.max(lo,(-.00001-j0)/it);hi=Math.min(hi,(1.00001-j0)/it)}
+     else if(it<0){lo=Math.max(lo,(1.00001-j0)/it);hi=Math.min(hi,(-.00001-j0)/it)}
+     else if(j0<-.00001||j0>1.00001)continue;
+     lo=Math.ceil(lo);hi=Math.floor(hi);if(hi<lo)continue;
+     let i=i0+lo*is,j=j0+lo*it,z=zo+xz*i+yz*j;
+     for(let x=lo,idx=y*w+left+lo;x<=hi;x++,idx++,i+=is,j+=it,z+=zi){
+      if(z+.000001<depth[idx])continue;
+      let tx=(u+du*i)|0,ty=(v+dv*j)|0;
+      const ci=(((ty<0?0:ty>my?my:ty)*twidth+(tx<0?0:tx>mx?mx:tx))<<2);
+      const alpha=rgba[ci+3];if(alpha<10)continue;
+      depth[idx]=z;const vi=idx<<2;
+      data[vi]=rgba[ci]*light;data[vi+1]=rgba[ci+1]*light;data[vi+2]=rgba[ci+2]*light;data[vi+3]=alpha;
+     }
+    }
+    return
+   }
    for(let y=top;y<=bot;y++){
     let i=(left-x0)*is+(y-y0)*js,j=(left-x0)*it+(y-y0)*jt;
     for(let x=left,idx=y*w+left;x<=right;x++,idx++,i+=is,j+=it){
