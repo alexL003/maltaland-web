@@ -38,9 +38,10 @@
 <link rel="icon" href="/malta-192.png">
 <link rel="preconnect" href="https://malta-city-map.flutteringdugong512.chatgpt.site" crossorigin>
 <link rel="preload" href="/Manrope_400Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/map.315.css?v=349a07e462">
+<link rel="stylesheet" href="/map.317.css?v=501e205816">
 <script src="/ml-rent-addresses.js?v=09a69f5df9" defer></script>
-<script src="/map.316.js?v=d30d130030" data-alternate="https://map.maltaland.online:28015" data-api="https://malta-city-map.flutteringdugong512.chatgpt.site" defer></script><noscript><style>body,main{overflow:auto}main,aside,#locations{display:block!important;height:auto;max-height:none}#area,#placeSearch,.placeOptions,.tabs,#state{display:none!important}.location small{display:block}</style></noscript><style>
+<script src="/city-views.js?v=b353a7acc7" defer></script>
+<script src="/map.317.js?v=480c92408f" data-alternate="https://map.maltaland.online:28015" data-api="https://malta-city-map.flutteringdugong512.chatgpt.site" defer></script><noscript><style>body,main{overflow:auto}main,aside,#locations{display:block!important;height:auto;max-height:none}#area,#placeSearch,.placeOptions,.tabs,#state{display:none!important}.location small{display:block}</style></noscript><style>
 #transitBar{position:absolute;top:15px;left:15px;display:flex;align-items:center;gap:4px;padding:4px;background:#1a1016f7;box-shadow:0 3px 14px #150f1244;border-radius:10px;border:1px solid #d5ab674a}
 #transitBar a,#transitBar select{font:600 14px/1.2 Manrope,Arial,sans-serif}
 #transitBar select{width:149px;max-width:31vw;padding:9px 5px;background:#43242b;color:#fff4db;border:0;border-radius:6px;cursor:pointer}
@@ -73,6 +74,9 @@
   <button id="following" hidden></button>
   <section id="placeCard" aria-live="polite" aria-labelledby="placeTitle" hidden>
    <button type="button" id="closePlace" aria-label="Закрыть описание">×</button>
+   <button id="placePhoto" type="button" aria-haspopup="dialog" hidden>
+    <span id="photoSlot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+   </button>
    <h2 id="placeTitle"></h2><p id="placeInfo"></p><span id="placePos"></span>
   </section>
  </div>
@@ -124,13 +128,19 @@
 <a class="location" href="#place=31"><span>31</span><span>Замок Нойшванштайн<small>X 740 · Z -3087 · Замок на северном острове между вулканом Мелькарт и островом Святого Павла.</small></span></a>
 <a class="location" href="#place=32"><span>32</span><span>Парк Верности<small>X 2424 · Z -678 · В память о любимом псе императора Мальты. От огромного дерева парк тянется к обсерватории у подножия горы.</small></span></a>
 <a class="location" href="#place=33"><span>33</span><span>Старая Мальта<small>X 2747 · Z -235 · Первая деревня сервера. Отсюда началась история Malta Land.</small></span></a>
-<a class="location" href="#place=34"><span>34</span><span>Храм Света<small>X 1093 · Z 800 · Храм к югу от Зала народов. Ориентир у входа — большой мальтийский крест.</small></span></a>
+<a class="location" href="#place=34"><span>34</span><span>Храм Света<small>X 1093 · Z 800 · К югу от Зала народов перед храмом раскинулась Площадь Света с большим мальтийским крестом.</small></span></a>
 <a class="location" href="#place=35"><span>35</span><span>Поля Бускетта<small>X 2945 · Z 1043 · Сельскохозяйственные поля к востоку от квартала Виктория. Дороги между участками ведут на юг к гарнизону.</small></span></a>
-<a class="location" href="#place=36"><span>36</span><span>Императорский гарнизон<small>X 2894 · Z 2773 · Воинская часть на юго-востоке Мальты. Здесь расположены полигон и парк боевых машин.</small></span></a>
+<a class="location" href="#place=36"><span>36</span><span>Императорский гарнизон<small>X 2894 · Z 2773 · Воинская часть на юго-востоке Мальты. Рядом с плацем расположены полигоны и парк боевых машин.</small></span></a>
 <a class="location" href="#place=37"><span>37</span><span>Музейный порт «Титаник»<small>X -427 · Z 2078 · Порт в память о лайнере «Титаник» и его последнем рейсе. Причалы находятся к западу от вокзала.</small></span></a>
 </div>
    <p id="noPlace" role="status" hidden>Введи название места, номер от 1 до 37 или адрес дома, например P-12.</p>
   </section>
  </aside>
-</main><noscript>Для интерактивной карты включи JavaScript. Адреса и координаты доступны в списке мест.</noscript>
+</main>
+<template id="cameraMark"><svg class="camera" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 7h4l2-3h6l2 3h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg></template>
+<dialog id="photoDialog" aria-labelledby="photoHeading">
+ <div class="photoBar"><h2 id="photoHeading"></h2><a id="photoGallery">В галерею ↗</a><button type="button" id="photoClose" aria-label="Закрыть фото" autofocus>×</button></div>
+ <div id="photoStage"></div>
+</dialog>
+<noscript>Для интерактивной карты включи JavaScript. Адреса и координаты доступны в списке мест.</noscript>
 </body></html>
