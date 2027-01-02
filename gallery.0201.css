@@ -16,7 +16,7 @@
 }
 #thumbs button span,#film button span{
  position:absolute;display:block;top:0;left:50%;height:100%;width:auto;aspect-ratio:16/9;
- background-image:url('city-strip-29.webp');background-repeat:no-repeat;background-size:100% var(--frames,2900%);
+ background-image:url('city-strip-29.webp?v=fc08eaf55a');background-repeat:no-repeat;background-size:100% var(--frames,2900%);
  filter:var(--grade,none);transform:translateX(-50%);transition:transform .35s ease;
 }
 .film button:after{content:'';position:absolute;inset:0;border:1px solid #fff4;border-radius:inherit}

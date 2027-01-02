@@ -4,7 +4,7 @@ const scenes=window.MaltaViews||[{"id":5,"title":"Зимний дворец","al
 const start=$('#start'),gallery=$('#gallery'),header=$('header'),menu=$('#toggle');
 const photo=$('#photo'),sky=$('#sky'),light=$('#light');
 const rails=[$('#thumbs'),$('#film')];
-const file=s=>'city'+s.id+'.webp';
+const file=s=>s.src||'city'+s.id+'.webp';
 const findScene=id=>scenes.findIndex(s=>s.id===Number(id));
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 let current=0, enhanced=true, returnHash='', skyTicket=0;
@@ -107,7 +107,7 @@ function openGallery(index=current){
 function restoreScene(){
  const match=location.hash.match(/^#gallery(?:\/([\w-]+))?$/);
  if(!match){if(gallery.open)gallery.close();return}
- const slug=match[1]==='valletta'?'residential':match[1];
+ const slug=match[1]==='parade'?'main-square':match[1]==='valletta'?'residential':match[1];
  const index=scenes.findIndex(s=>s.slug===slug);
  openGallery(index<0?Math.min(1,scenes.length-1):index);
 }
