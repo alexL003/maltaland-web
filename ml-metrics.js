@@ -4,8 +4,10 @@
   const id = 116791734;
   const origin = 'https://maltaland.online';
   const pages = new Set(["/", "/guide.html", "/jobs.html", "/commands.html", "/map.html", "/jojo.html", "/ratings.html", "/cars.html", "/rent.html", "/transport.html"]);
-  const canonical = document.querySelector('link[rel="canonical"]');
-  if (location.origin !== origin || window !== window.top || !canonical || !pages.has(canonical.pathname)) return;
+  const link = document.querySelector('link[rel="canonical"]');
+  if (location.origin !== origin || window !== window.top || !link) return;
+  const canonical = new URL(link.href);
+  if (!pages.has(canonical.pathname)) return;
   const path = canonical.pathname;
   if (canonical.origin !== origin || ![path, path === '/' ? '/index.html' : path.slice(0,-5)].includes(location.pathname)) return;
 
