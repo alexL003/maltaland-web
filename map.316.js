@@ -295,7 +295,18 @@
   [23,'Квартал Виктория',1920,1064,'Восточный район между Имперской ареной и аэропортом.'],
   [24,'Центральный\nрайон',-422,-760,'Центральные кварталы между деловым центром Слимы и площадью Солнца.'],
   [25,'Лес Мизеб',3080,-2578,'Северо-восточный лес за военно-морским портом. По преданиям, здесь обитают Эль Сильбон и другие мистические существа.'],
-  [26,'Портал JoJo\nВыживание',1155,-654,'От маяка на /spawn иди к световому перекрестию X 1109, Z −687. Встань лицом к «Дуэли стендов». Пройди 46 блоков прямо, поверни направо и пройди ещё 33. Портал на MaltaSurv находится на Y 75.']
+  [26,'Портал JoJo\nВыживание',1155,-654,'От маяка на /spawn иди к световому перекрестию X 1109, Z −687. Встань лицом к «Дуэли стендов». Пройди 46 блоков прямо, поверни направо и пройди ещё 33. Портал на MaltaSurv находится на Y 75.'],
+  [27,'Мальтийский музей',270,1527,'Музей с круглым куполом к северу от музейного порта «Титаник».'],
+  [28,'Пик Сан-Микеле',2970,-1494,'Снежная вершина на востоке Мальты. У западного подножия раскинулись сады Петергофа.'],
+  [29,'Собор Святого\nПетра',1625,-1128,'Собор с большим круглым куполом к востоку от Зимнего дворца.'],
+  [30,'Петергоф',2320,-1129,'Дворцово-парковый ансамбль у подножия пика Сан-Микеле. По обе стороны дворца разбиты сады с фонтанами.'],
+  [31,'Замок\nНойшванштайн',740,-3087,'Замок на северном острове между вулканом Мелькарт и островом Святого Павла.'],
+  [32,'Парк Верности',2424,-678,'В память о любимом псе императора Мальты. От огромного дерева парк тянется к обсерватории у подножия горы.'],
+  [33,'Старая Мальта',2747,-235,'Первая деревня сервера. Отсюда началась история Malta Land.'],
+  [34,'Храм Света',1093,800,'Храм к югу от Зала народов. Ориентир у входа — большой мальтийский крест.'],
+  [35,'Поля Бускетта',2945,1043,'Сельскохозяйственные поля к востоку от квартала Виктория. Дороги между участками ведут на юг к гарнизону.'],
+  [36,'Императорский\nгарнизон',2894,2773,'Воинская часть на юго-востоке Мальты. Здесь расположены полигон и парк боевых машин.'],
+  [37,'Музейный порт\n«Титаник»',-427,2078,'Порт в память о лайнере «Титаник» и его последнем рейсе. Причалы находятся к западу от вокзала.']
  ].map(([id,label,x,z,info])=>({id,label,title:label.replace('\n',' ').replace('· PvP ·','· PvP'),x,z,info}));
  const placeById=new Map(places.map(p=>[String(p.id),p]));
  const houses=new Map((window.MaltaAddresses||[]).map(([id,street,x,y,z,side,x0,z0,x1,z1])=>{
@@ -306,7 +317,18 @@
  rentalLink.style.cssText='color:var(--gold);font-size:.875rem;display:block;font-weight:700;margin-top:4px';
  $('placeCard').append(rentalLink);
  let focusedPlace=null,placeHits=[],overviewMode='',placeLayout='',layoutBoxes=[];
- const aliases={26:'джоджо джо джо джордж survival выживание стенды портал',5:'лайнеры пассажирские суда',6:'итальянский ренессанс',7:'готика',11:'бизнес центр деловой район',14:'военный флот вмф подлодки',15:'атомная станция',17:'железная дорога ж д',19:'пвп арена',21:'мишени профессия артиллерист заработок',25:'мистика эль сильбон'};
+ const aliases={26:'джоджо джо джо джордж survival выживание стенды портал',5:'лайнеры пассажирские суда',6:'итальянский ренессанс',7:'готика',11:'бизнес центр деловой район',14:'военный флот вмф подлодки',15:'атомная станция',17:'железная дорога ж д',19:'пвп арена',21:'мишени профессия артиллерист заработок',25:'мистика эль сильбон',
+  27:'музей мальты',
+  28:'гора горы снег снежная гора сан микеле',
+  29:'св петра петр',
+  30:'петерхоф',
+  31:'нойшванштеин neuschwanstein',
+  32:'пёс пса псу собака собаки собачий верный друг огромное дерево обсерватория',
+  33:'старая деревня истоки начало',
+  35:'сельское хозяйство сельхозполя ферма угодья посевы',
+  36:'военная база вч техника танки автопарк',
+  37:'титаника titanic музей корабль'
+ };
  const searchKey=s=>s.toLowerCase().replace(/ё/g,'е').replace(/валлет/g,'валет').replace(/пвп/g,'pvp').replace(/[^а-яa-z0-9]+/g,' ').trim();
  const showPanel=showPlaces=>{
   if(!withPlayers)return;
@@ -377,11 +399,15 @@
   view.s=p.id===26?Math.min(3,W/180):p.rental?clamp(Math.min(W,H)/142,1.6,4.2):clamp(Math.min(W,H)/640,.45,1.15);pan(p.x,p.z);
   fragment((p.rental?'#rent=':'#place=')+p.id);invalidate()
  }
+ const xs=places.map(p=>p.x),zs=places.map(p=>p.z);
+ const west=Math.min(...xs),east=Math.max(...xs),north=Math.min(...zs),south=Math.max(...zs);
  function fitArea(){
   if(!W||!H||!overviewMode)return;
   if(overviewMode==='all'){
-   view.s=clamp(Math.min((W-94)/5470,(H-92)/5470),.03125,.32);
-   pan(543+Math.min(25,W*.06)/view.s,74+16/view.s)
+   // Reserve room for the northern island, southern parade ground and map controls.
+   const top=W<700?Math.min(110,H*.28):58,bottom=62;
+   view.s=clamp(Math.min((W-108)/(east-west),(H-top-bottom)/(south-north)),.03125,.32);
+   pan((west+east)/2+Math.min(25,W*.06)/view.s,(north+south)/2+(bottom-top)/2/view.s)
   }else{
    view.s=clamp(Math.min(W/4630,H/3330),.155,.35);pan(W>=750?296:354,-180)
   }
@@ -396,14 +422,15 @@
  const contains=(a,x,y)=>x>=a.l&&x<=a.r&&y>=a.t&&y<=a.b;
  const crosses=(a,b,g=3)=>a.l<b.r+g&&a.r>b.l-g&&a.t<b.b+g&&a.b>b.t-g;
  const rect=(x,y,w,h)=>({l:x,t:y,r:x+w,b:y+h});
- const priority=[26,1,2,3,18,10,5,11,12,13,14,25,15,20,7,9,24,8,6,4,22,17,19,21,23,16];
- const ordered=priority.map(id=>placeById.get(String(id)));
+ const priority=[26,1,2,3,18,10,31,36,5,11,12,13,14,25,15,20,7,9,24,8,6,4,22,17,19,21,29,34,23,16];
+ const ordered=priority.map(id=>placeById.get(String(id))).concat(places.filter(p=>!priority.includes(p.id)));
+ const toolsPanel=document.querySelector('#area .tools'),transitPanel=$('transitBar');
  function planLabels(px){
   const small=W<600,active=focusedPlace;
   const offset=active?Math.min(H/2-5,$('placeCard').offsetHeight+(small||H<500?54:68)):52;
   const foot=H-offset,top=6,space=[
-   rect(W-(small?61:70),0,72,H<=425?187:255),
-   ...(follow?[rect(W/2-140,0,280,64)]:[])
+   rect(toolsPanel.offsetLeft-3,0,W-toolsPanel.offsetLeft+3,toolsPanel.offsetTop+toolsPanel.offsetHeight+3),
+   ...(follow?[rect(W/2-140,0,280,64)]:[rect(0,0,transitPanel.offsetLeft+transitPanel.offsetWidth+3,transitPanel.offsetTop+transitPanel.offsetHeight+3)])
   ];
   for(const h of hits){
    space.push(rect(h.x-13,h.y-13,26,26));if(h.w)space.push(rect(h.a,h.b,h.w,24))
@@ -427,8 +454,8 @@
    const cx=Math.round(x-w/2),cy=Math.round(y-h/2);
    // Prefer labels over their own pin, then check nearby clear positions.
    const tries=[];
-   for(let d of [12,26,44,66]){
-    if(small&&d>26&&!m.active)break;
+   for(let d of [11,23,36,50,68]){
+    if(small&&d>36&&!m.active)break;
     tries.push([cx,y-d-h],[cx,y+d],[x+d,cy],[x-d-w,cy]);
     for(const dx of [0.26,0.5,0.64]){
      let shift=Math.round(w*dx);
