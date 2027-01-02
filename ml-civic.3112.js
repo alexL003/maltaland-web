@@ -212,8 +212,8 @@
    $('fleet').replaceChildren();
    for(const v of visible){
     let b=el('button'),pic=el('i');b.value=v.id;b.setAttribute('aria-pressed',String(selected===v));pic.setAttribute('aria-hidden','true');
-    if(legacyPage)pic.style.backgroundImage="url('/ml-fleet.3112.webp?v=a542666a54')";
-    pic.style.backgroundPosition=((v.i%6)*20)+'% '+(Math.floor(v.i/6)*12.5)+'%';
+    if(legacyPage)pic.style.backgroundImage="url('/ml-fleet.3112.webp?v=69b0c028f8')";
+    pic.style.backgroundPosition=((v.tile%6)*20)+'% '+(Math.floor(v.tile/6)*12.5)+'%';
     b.append(pic,el('b',v.name),el('span',label(v)),el('small',v.group+' · '+v.kmh+' км/ч'));
     b.onclick=()=>choose(v,true);$('fleet').append(b)
    }
@@ -238,7 +238,7 @@
    }catch{if(live){live=false;text('pricing','Связь с Survival прервана. Отображаются последние полученные цены, проверь их в игре.')}}
   }
   try{
-   cars=(await get('/ml-cars.3112.json?v=4dcb1eb6de',{},15000)).filter(c=>c.shop&&c.price!=null&&c.kmh>0&&c.speed>0&&/^https:\/\//.test(c.reference));
+   cars=(await get('/ml-cars.3112.json?v=dd0a94cad3',{},15000)).map((c,tile)=>({...c,tile})).filter(c=>c.shop&&c.price!=null&&c.kmh>0&&c.speed>0&&/^https:\/\//.test(c.reference));
    cars.forEach((v,i)=>{v.i=i});
    for(const group of new Set(cars.map(c=>c.group)))$('group').append(el('option',group));
    choose(fromLink());filter();prices();setInterval(()=>{if(!document.hidden)prices()},120000)
